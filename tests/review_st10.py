@@ -1,8 +1,7 @@
-"""Offline consistency review. Reads a separately supplied Excel workbook. Never imported by the app."""
+"""Compare a frozen prediction to the IE workbook offline. No model or MTM imports."""
 
 import argparse
-import csv
-import io
+import hashlib
 import json
 import re
 from collections import Counter
@@ -10,95 +9,77 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-from mtm.export import serialize
-from mtm.models import Worksheet
-from mtm.pipeline import recode
 
-
-def facts(text, note):
-    """Translate human notes and purposes, without reading the expected code."""
-    params = {}
-    if match := re.search(r"DC([123])", note):
-        params["距离档"] = int(match[1])
-    if "1-8kg" in note:
-        params["重量档"] = "中"
-    elif "≤1kg" in note:
-        params["重量档"] = "轻"
-    if match := re.search("等级([ABC])", note):
-        params["放置"] = {"A": "大约", "B": "松弛", "C": "紧密"}[match[1]]
-    if text.startswith(("转身", "弯腰")):
-        return "K", {
-            "类型": "弯腰、蹲下或跪下含直起" if text.startswith("弯腰") else "行走或符合条件的转身及台阶"
-        }
-    if text.startswith("目视检查"):
-        return "VA", {}
-    if "枪" in text and "放回" in text:
-        return "H", params
-    if "扳机" in text:
-        return "B", params
-    if "按压" in text:
-        return "Z", {**params, "类型": "固定或松开" if "施力压紧" in note else "一个动作"}
-    if "对位装入" in text and "拿取" not in text:
-        return "P", params
-    if re.search("掀起|拿取|取出|理顺|撕开|放入|盖合", text):
-        return "A", params
-    return "", params
-
-
-def main(path):
-    rules = json.loads((Path(__file__).resolve().parents[1] / "rules/mtm-uas.json").read_text("utf8"))
-    sheets = load_workbook(path, read_only=True, data_only=True)
-    source = [r for r in sheets.worksheets[0].values if re.fullmatch(r"\d+\.\d+", str(r[1]))]
-    book = rules.pop("ST10参考")["明细"]
-    assert len(source) == len(book)
-    actions = []
-    tags = []
-    for row, ref in zip(source, book):
-        station, step, text, code, _, qf, _, _, status, note = row[:10]
-        status = status.split()[-1]
-        assert [step, text, code, qf, status, note] == [
-            ref[k] for k in ("序号", "原描述", "原码", "原数量频率", "原状态", "原标注")
-        ]
-        q, f = map(float, qf.split("×"))
-        family, p = facts(text, note)
-        evidence = {"待确认-补全": "inferred", "需核实": "uncertain"}.get(status, "explicit")
-        actions.append(
+def compare(path, expected_hash, workbook):
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_hash:
+        raise ValueError("冻结结果的 SHA-256 不匹配")
+    result = json.loads(raw)
+    rows = result["rows"]
+    book = load_workbook(workbook, read_only=True, data_only=True)
+    try:
+        labels = [r for r in book.worksheets[0].values if re.fullmatch(r"\d+\.\d+", str(r[1]))]
+    finally:
+        book.close()
+    if not labels:
+        raise ValueError("标准表未读到子步骤")
+    source_ids = {s["id"] for s in result["segments"]}
+    covered = {sid for r in rows for sid in r["input"]["segmentIds"]}
+    covered.update(e["segmentId"] for e in result["excluded"])
+    if covered != source_ids:
+        raise ValueError("存在未交代或无效的来源片段")
+    # These two sequences have different granularity, no common action key.
+    # A code histogram or matching ordinal number cannot establish accuracy.
+    return dict(
+        predictionSHA256=expected_hash,
+        upstreamSHA256=result["sourceHash"],
+        referenceSHA256=hashlib.sha256(workbook.read_bytes()).hexdigest(),
+        model=result["model"],
+        batches=len(result["usage"]),
+        tokens=sum(x.get("total_tokens", 0) for x in result["usage"]),
+        segments=len(source_ids),
+        rows=len(rows),
+        reviewCounts=Counter(r["reviewStatus"] for r in rows),
+        blocked=sum(bool(r["audit"]["issues"]) for r in rows),
+        proposed=Counter(r["code"] for r in rows if r["code"] and not r["eligible"]),
+        final=Counter(r["finalCode"] for r in rows if r["eligible"]),
+        referenceRows=len(labels),
+        referenceGroups=len({r[1].split(".")[0] for r in labels}),
+        referenceStatus=Counter(r[8].split()[-1] for r in labels),
+        referenceTMU=sum(r[6] for r in labels),
+        fullStationTimeDeviation=None,
+        actionAccuracy=None,
+        qualification="无逐事件对齐表，待审记录不能计为已完成的工序。参见定性对照报告。",
+        decisions=[
             dict(
-                station=station,
-                groupId=step.split(".")[0],
-                stepId=step,
-                sourceText=text,
-                standardDescription=text,
-                actionFamily=family,
-                parameters=p,
-                quantity=q,
-                frequency=f,
-                evidence=evidence,
+                segments=r["input"]["segmentIds"],
+                stepId=r["stepId"],
+                family=r["actionFamily"],
+                ruleIds=r["ruleIds"],
+                code=r["code"],
+                finalCode=r["finalCode"],
+                eligible=r["eligible"],
+                quantity=r["quantity"],
+                frequency=r["frequency"],
+                parameters=r["parameters"],
+                reviewStatus=r["reviewStatus"],
+                reviewReason=r["reviewReason"],
+                assumptions=r["assumptions"],
+                before=r["audit"]["before"],
+                after=r["audit"]["after"],
+                parallelGroup=r["parallelGroup"],
+                source=r["input"]["analysisSource"],
             )
-        )
-        tags.append(status)
-    result = recode(Worksheet(inputs=actions), rules, rules["参数"]["默认值"])
-    j = json.loads(serialize(result, "json", rules["参数"]["默认值"]))
-    csvrows = list(csv.DictReader(io.StringIO(serialize(result, "csv", {}).decode("utf-8-sig"))))
-    assert len(csvrows) == len(j["rows"]) == len(source)
-    tally = Counter()
-    print("工序组", len({r["groupId"] for r in j["rows"]}), "行", len(source), Counter(tags))
-    for row, tag, record, c in zip(source, tags, j["rows"], csvrows):
-        assert c["子步骤编号"] == record["stepId"] == row[1] and record["groupId"] == row[1].split(".")[0]
-        if tag == "需核实":
-            ok = not record["code"] and record["status"] == "需核实"
-        elif tag == "待确认-补全":
-            ok = not record["code"] and row[3] in record["candidates"]
-        else:
-            ok = record["code"] == row[3]
-        tally[(tag, "符合" if ok else "差异")] += 1
-        if not ok:
-            print(row[1], tag, row[3], record["code"], record["candidates"], record["reviewReason"])
-    print(tally)
-    sheets.close()
+            for r in rows
+        ],
+        excluded=[{k: v for k, v in event.items() if k != "quote"} for event in result["excluded"]],
+    )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("workbook")
-    main(parser.parse_args().workbook)
+    parser.add_argument("prediction", type=Path)
+    parser.add_argument("sha256")
+    parser.add_argument("workbook", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(compare(args.prediction, args.sha256, args.workbook), ensure_ascii=False, indent=2))

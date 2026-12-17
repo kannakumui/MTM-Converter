@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MTM Converter · MTM-UAS 动作转换</title>
+  <title>MTM Converter V1.0 RC1 · MTM-UAS 动作转换</title>
   <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/workspace.css">
   <link rel="stylesheet" href="/static/panels.css">
@@ -14,7 +14,7 @@
   <header class="mast">
     <div class="brand">
       <img src="/static/mark.svg" width="38" height="38" alt="">
-      <h1>MTM Converter</h1><span class="version">V1.0</span>
+      <h1>MTM Converter</h1><span class="version">V1.0 RC1</span>
     </div>
     <nav aria-label="工作区工具">
       <button data-action="import" data-icon="import">导入</button>
@@ -83,6 +83,10 @@
         </div>
       </header>
       <div id="outdated" class="alert-line" hidden></div>
+      <div class="review-bar" id="review-bar" hidden>
+        <span id="review-count" role="status"></span>
+        <button type="button" class="link" id="show-excluded" hidden></button>
+      </div>
       <div id="table-wrap" tabindex="0" aria-label="可编辑动作明细">
         <table class="grid">
           <colgroup>

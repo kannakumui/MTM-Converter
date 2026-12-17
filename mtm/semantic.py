@@ -1,4 +1,4 @@
-"""Conservative local interpretation of common Chinese operations, plus shared rendering.
+"""Conservative local interpretation of common Chinese operations, event assembly.
 
 A clause is a lexical clue, never directly a code. The assembler tracks what is
 in the operator's hand and whether a new, independent goal has interrupted it.
@@ -10,6 +10,8 @@ import itertools
 import math
 import re
 
+from .language import standardize as standardize
+from .policy import contains, policy
 from .semantic_facts import COUNT, NUM, apply_facts, number, put, review
 
 WALK = "行走或符合条件的转身及台阶"
@@ -18,22 +20,22 @@ SIT = "坐下和站起"
 HAND = r"双手|两手|右手|左手|右脚|左脚"
 ACTOR = r"操作人员|操作工|操作者|操作员|作业员|工人|员工|机器人"
 PICK = r"拿取|抓取|取出|取下|拿出|拿起|捡起|捡|拣起|抓起|够取|拾取|拾起|提起|拿|(?<![选读获采收抽领争存夺截提])取(?!料后)|抓(?!取困难)"
-PLACE = r"放回|放置到|放置于|放置在|放置至|放到|放入|放进|放至|放在|放上|放下|摆放到|装入|装进|装到|插入|插进|插到|套入|套上|贴到|贴上|粘上|搁在|置于|移至|移到|送入|送至|送到|放置|靠放|推入|递给|交给|归位"
+PLACE = r"放回|放置到|放置于|放置在|放置至|放到|放入|放进|放至|放在|放上|放下|摆放到|装入|装进|装到|插入|插进|插到|套入|套上|贴到|贴上|粘上|搁在|置于|压入|移至|移到|送入|送至|送到|放置|靠放|推入|递给|交给|归位"
 CHECK = r"目视检查|目检|目视确认|目视判断|查看|检查(?!位|区|台|装置|卡)|目视读取|读取|读出|观察"
-BODY = r"双膝跪下|单膝跪下|弯腰|下蹲|蹲下|坐下|转身|步行|行走|走向|走到|走回|走(?!动)|上台阶|上梯子"
+BODY = r"双膝跪下|单膝跪下|弯腰|下蹲|蹲下|坐下|转身|步行|行走|走向|走到|走回|走动|走(?!动)|上台阶|上梯子"
 CONTROL = r"按钮|开关|手柄|手轮|曲柄|扳机|脚踏板|踏板|操作杆|操纵杆|控制杆|启动键|确认键|按键"
-PRESS = r"按下|按压|按动|按(?!照|箱|批|层|盘)|踩下|踩踏|脚踏|扳动|拨动|推动|拉动|旋转|转动|触发"
-Z = r"拧紧|锁紧|拧松|压紧|压实|松脱|手拧|旋拧|敲击|敲打|敲入|裁剪|剪断|划线|画线|书写|写下|写入|摇动|锤击|转动|旋转|按压|按下|拉动|推动"
+PRESS = r"按下|按压|按动|按(?!钮|键|照|箱|批|层|盘|时|规定|要求|步骤|工序|惯例)|踩下|踩踏|脚踏|扳动|拨动|推动|拉动|旋转|转动|触发"
+Z = r"拧紧|旋紧|锁紧|拧松|压紧|压实|松脱|手拧|旋拧|敲击|敲打|敲入|裁剪|剪断|划线|画线|书写|写下|写入|摇动|锤击|转动|旋转|按压|按下|拉动|推动"
 SCAN = r"扫码(?!枪|区|器)|扫描(?!枪|区|器)|刷码|读码(?!机|器)"
 WAIT = r"等待|等候|等到|机器自动|设备自动|设备运行|自动加工|自动检测|机器运行|设备加工|保压计时|等待中"
 RELEASE = r"松手|松开(?:手指|双手|右手|左手)?$|放开手"
 JOIN = r"(?:然后|随后|接着|再将|接下来|最后|继而|并且|同时|之后|接续|再|并|且|后)"
 _START = rf"(?:{HAND}|{PICK}|{PLACE}|{BODY}|{PRESS}|{CHECK}|{SCAN}|{WAIT}|{Z}|{RELEASE}|将|把|从|用|起身|直起|站起|对准|对齐|连续|向前|打开|关闭|撕开|翻转|测量)"
 _BOUNDARY = re.compile(
-    rf"[，,。；;！？\n]+|(?<![随最之])(?={JOIN}(?:精确|准确|紧密|松弛|直接|再次)?{_START})|(?<!^)(?=(?:左手|右手)(?:从|拿|按|取|放|抓|持))"
+    rf"[，,。；;！？\n]+|(?<![随最之然接])(?={JOIN}(?:精确|准确|紧密|松弛|直接|再次)?{_START})|(?<!^)(?<![后再并时着])(?=(?:左手|右手)(?:从|拿|按|取|放|抓|持))"
 )
 _NEG = re.compile(
-    r"未(?:曾|再|进行|执行|有)?(?!知|确认|见|知晓)|没有|没(?:有)?做|无需(?!压力|施压)|并未|不(?:需要|必|用|再|去|进行|要)(?!施?压|压力)|不按|不取|不拿|不放"
+    r"未(?!知|确认|见|知晓|发现|检出|检测到|损坏|超出|超过|达标)|没有(?!缺陷|毛刺|划痕|裂纹|异常)|没(?:有)?做|无需(?!压力|施压)|并未|不(?:需要|必|用|再|去|进行|要)(?!施?压|压力)|不按|不取|不拿|不放"
 )
 _UNCERTAIN = re.compile(
     r"可能|疑似|似乎|好像|也许|看不清|看不到|未见|未确认|不确定|无法确认|不清楚|未知|不可辨|不明|遮挡|待核实|待确认|是否(?:执行|拿|按|扫描|扫码)|假如|假设|如果|或许"
@@ -68,9 +70,12 @@ def _lexicon(rules):
 
 def _clauses(text: str):
     # Only split outside brackets. Keep measurements with their operation.
-    text = re.sub(r"[（(][^()（）]*[)）]", lambda m: m[0].replace(",", "、").replace("，", "、"), text)
+    # Find cuts on a same-length copy and always quote the original punctuation.
+    masked = re.sub(r"[（(][^()（）]*[)）]", lambda m: "＿" * len(m[0]), text)
+    bounds = [(0, 0), *(m.span() for m in _BOUNDARY.finditer(masked)), (len(text), len(text))]
     pending = ""
-    for clause in _BOUNDARY.split(text):
+    for (_, start), (end, _) in itertools.pairwise(bounds):
+        clause = text[start:end]
         clause = clause.strip()
         if not clause:
             continue
@@ -80,7 +85,7 @@ def _clauses(text: str):
         ):
             pending += clause
             continue
-        yield pending + clause
+        yield (pending + "，" if pending else "") + clause
         pending = ""
     if pending:
         yield pending
@@ -88,7 +93,7 @@ def _clauses(text: str):
 
 def _clean(text: str) -> str:
     text = re.sub(
-        r"[(（][^）)]*(?:kg|公斤|厘米|mm|cm|千克|频率|距离|重量|精度|抓取|间隙|DC[123])[^）)]*[)）]",
+        r"[(（][^）)]*(?:kg|公斤|厘米|mm|cm|千克|频率|距离|行程|回弹|循环|单向|双向|重量|精度|抓取|间隙|DC[123])[^）)]*[)）]",
         "",
         text,
         flags=re.IGNORECASE,
@@ -100,7 +105,7 @@ def _clean(text: str) -> str:
         flags=re.IGNORECASE,
     )
     text = re.sub(
-        r"(?:混放|单独放置|容易抓取|抓取容易|抓取困难|松弛|紧密|粗略|大约|精确对位|精确定位|准确|精确|小心|连续|轻轻|直接|逐一|分别|依次|缓慢)(?:地|的)?",
+        r"(?:混放|单独放置|容易抓取|抓取容易|抓取困难|松弛|紧密|粗略|大约|精确对位|精确定位|准确|精确|小心|连续|轻轻|直接|逐一|逐个|分别|依次|缓慢)(?:地|的)?",
         "",
         text,
     )
@@ -178,6 +183,8 @@ def _body(action, text, verb):
     else:
         distance = re.search(rf"({NUM})\s*(米|m(?![a-z])|厘米|cm)", text, re.IGNORECASE)
         action["verb"] = "行走"
+        if direction := re.search(r"(?:往|向|朝)(?:左|右|前|后|内|外)(?:侧|方)?", text):
+            action["method"] = direction[0]
         if distance:
             action["quantity"] = number(distance[1]) / (
                 100 if distance[2].lower() in ("cm", "厘米") else 1
@@ -190,7 +197,7 @@ def _body(action, text, verb):
     return action
 
 
-def _classify(action, text, lex):
+def _classify(action, text, lex, config):
     pick_re, place_re, tool_re = lex
     clean = _clean(text)
     # A bare 至/到 can introduce a destination after a complete pick.
@@ -252,15 +259,22 @@ def _classify(action, text, lex):
         return _set(action, "", "已持有", "P01", object=_noun(clean[held.end() :]))
     pressure = re.search(PRESS, clean)
     if pressure and re.search(CONTROL, clean):
-        composite = re.search("啮合|脱开|附加压力|精确控位|组合|复合|额外施力|同时按下", text)
-        subtype = "组合" if composite else "单一" if re.search("单一|直接|简单", text) else None
+        if re.search(
+            r"标记为|标识为|可按|能按|应当|应该|要求按|按下前|按下之前|按下时才|指示.*亮|提示.*按下", text
+        ):
+            review(action, "只有说明或条件，无法确认实际启动")
+            return _set(action, "", text, "N01")
+        control_object = re.sub(r"^(?:并|再|后|和)?(?:松开|释放)", "", _noun(clean[pressure.end() :]))
+        control_object = re.sub(r"(?:并|再|后|和)?(?:松开|释放)$", "", control_object)
+        composite = contains(text, config["B01"]["组合信号"])
+        subtype = "组合" if composite else "单一" if contains(text, config["B01"]["直接信号"]) else None
         return _set(
             action,
             "B",
             pressure[0],
             "B01",
             subtype,
-            object=_noun(clean[pressure.end() :]),
+            object=control_object,
             tool=tool[0] if tool else "",
         )
     if re.search(SCAN, clean) or (tool and re.search("使用|操作|用", text)):
@@ -269,19 +283,29 @@ def _classify(action, text, lex):
             return _set(action, "PROC", text, "L05")
         if re.search(SCAN, clean):
             return _set(action, "", text, "L01")
+    if re.search(r"(?:打开|关闭|合上|拉开|掀开|盖上).*(?:盖|门|抽屉)", clean):
+        motion = re.search("打开|关闭|合上|拉开|掀开|盖上", clean)
+        review(action, "核实是否直接操控把手或需抓握、调整和放置，不能按整门重量推定")
+        return _set(action, "", motion[0], "A02", object=_noun(clean[motion.end() :]))
+    if re.search("撑开|整理.*袋|扶持", clean):
+        review(action, "核实是否独立拆袋或辅助扶持，不能依帧数确定次数")
+        return _set(action, "", text, "L02")
     if re.search(r"撕开|剥离|拆袋|扯开|拆开.*袋|剥去", clean):
         if tool:
             return _set(action, "", text, "L02", tool=tool[0])
         return _set(action, "A", text, "L02")
     execute = re.search(Z, clean)
     if execute:
+        if re.search(r"(?:按压|按下).*(?:调整|定位|装配)|(?:调整|定位|装配).*按压", text):
+            review(action, "按压与调整的目的和先后不明，请核实是否为放置的一部分或独立执行")
+            return _set(action, "", text, "L03")
         subtype = "一个动作"
-        if re.search("移回|重置工具|重新定位工具", text):
-            subtype = "移回和一个动作"
-        elif re.search("拧紧|压紧|锁紧|拧松|松脱|压实|施力固定", text):
-            subtype = "固定或松开"
-        elif re.search("连续|循环|往复|往返|反复", text):
-            subtype = "动作次序"
+        types = [name for name, words in config["Z01"].items() if contains(text, words)]
+        if len(types) > 1:
+            review(action, "Z01 多个执行类型冲突，请拆分并核实移回、固定和循环")
+            subtype = None
+        elif types:
+            subtype = types[0]
         _set(
             action,
             "Z",
@@ -289,7 +313,7 @@ def _classify(action, text, lex):
             "Z01",
             subtype,
             object=_noun(clean[execute.end() :]),
-            tool=action["tool"],
+            tool=tool[0] if tool else "",
         )
         if re.search("书写|写下|写入", text):
             chars = re.search(r"[A-Za-z0-9]+", clean[execute.end() :])
@@ -312,6 +336,10 @@ def _with_evidence(action, text):
         review(action, "动作或必要条件存在不确定描述")
     if action["evidence"] != "explicit":
         action["ruleHints"].append("N01")
+    if action["actionFamily"] == "B":
+        text = re.sub(
+            r"(?:每次|后续|按键|按压|按钮)?(?:实际)?行程(?:为|约)?[\d.]+(?:厘米|毫米|cm|mm)", "", text
+        )
     apply_facts(action, text)
     return action
 
@@ -343,7 +371,8 @@ def _compatible(a, b):
 class _Sequence:
     """One station and step group; object continuity never crosses a group boundary."""
 
-    def __init__(self, lex):
+    def __init__(self, lex, config):
+        self.config = config
         self.lex = lex
         self.rows = []
         self.held = None
@@ -357,7 +386,10 @@ class _Sequence:
             prev = self.rows[-1]
             group = prev["parallelGroup"] or f"{prev['segmentIds'][0]}-{len(self.rows)}"
             prev["parallelGroup"] = action["parallelGroup"] = group
-            if prev["hand"] and action["hand"] and not _compatible(prev, action):
+            if not prev["hand"] or not action["hand"] or prev["hand"] == action["hand"]:
+                for row in (prev, action):
+                    review(row, "核实并行关系及独立控制，避免按先后重复计数")
+            else:
                 for row in (prev, action):
                     row["ruleHints"].append("A03")
                     review(row, "双手同时处理不同对象，核实第二手控制要求，避免重复计数")
@@ -431,7 +463,18 @@ class _Sequence:
                 action["tool"] = self.tool["tool"]
             if action["tool"] == self.tool["tool"] and action["object"]:
                 self.tool["target"] = self.tool["target"] or action["object"]
+        if family == "Z" and not action["object"] and held and _compatible(held, action):
+            action["object"] = held["object"]
         if family == "A" and "A01" in action["ruleHints"]:
+            if (
+                held
+                and held["actionFamily"] == "A"
+                and not held["target"]
+                and held["object"] == action["object"]
+                and not self.interrupted
+            ):
+                review(held, "相邻片段重复取同一对象，请核实是否重复观察")
+                review(action, "相邻片段重复取同一对象，请核实是否重复观察")
             self.held = action
             self.interrupted = False
             self.tool = action if action["tool"] else None
@@ -440,6 +483,15 @@ class _Sequence:
             if action["verb"] in ("放下", "放回") and action["tool"] and not action["target"]:
                 review(action, "工具的使用和放回过程需要核实")
         elif verb == "已持有":
+            if (
+                held
+                and held["actionFamily"] == "A"
+                and held["object"] == action["object"]
+                and not held["target"]
+                and _compatible(held, action)
+            ):
+                _merge(held, action, False)
+                return
             self.held = action
             self.interrupted = True
             return
@@ -449,7 +501,25 @@ class _Sequence:
                 and _compatible(held, action)
                 and (not action["object"] or not held["object"] or action["object"] == held["object"])
             ):
-                if not self.interrupted and not held["target"] and action["method"] != "已持有":
+                if held["hand"] and action["hand"] and held["hand"] != action["hand"]:
+                    # A hand joins or withdraws while the same object is under control.
+                    # Keep the observation for review, never infer a second independent placement.
+                    if not action["object"] and not re.search("将其|把它|该件", action["sourceText"]):
+                        review(action, "手别改变且对象指代不明，请核实是否换手或另取")
+                        self.interrupted = True
+                if (
+                    not self.interrupted
+                    and not held["target"]
+                    and action["method"] != "已持有"
+                    and not self.simultaneous
+                ):
+                    if any(re.search("逐个|分别|逐一|依次", q) for _, q in action["fragments"]):
+                        review(held, "多件取出并逐件分配，核实抓取批次及独立放置次数")
+                        review(action, "逐件分配不能按一次连续取放合并，请核实件数和抓取方式")
+                        action["object"] = action["object"] or held["object"]
+                        self.interrupted = True
+                        self._add(action)
+                        return
                     held.update(
                         verb=verb, target=action["target"], method=action["method"] or held["method"]
                     )
@@ -466,6 +536,10 @@ class _Sequence:
                     )
             elif not action["method"]:
                 review(action, "请确认此前是否已持有对象，或应与拿取合并")
+                if held and held["verb"] == "已持有":
+                    review(held, "持物与另一动作可能并行，核实手别和控制要求")
+                    self._add(held)
+                    self.simultaneous = True
             self.held = action
             self.interrupted = True
         elif family == "VA":
@@ -474,6 +548,16 @@ class _Sequence:
             self.interrupted = True
             if held and not action["object"]:
                 action["object"] = held["object"]
+        elif (
+            family == "B"
+            and self.rows
+            and self.rows[-1]["actionFamily"] == "B"
+            and self.rows[-1]["object"] == action["object"]
+            and _compatible(self.rows[-1], action)
+        ):
+            review(self.rows[-1], "B01 同一控制件连续出现，核实是否重复或重新够取")
+            review(action, "B01 同一控制件连续出现，核实是否重复或重新够取")
+            self.interrupted = True
         elif family == "B" and self.tool and re.search("扳机", action["object"]):
             action["tool"] = self.tool["tool"]
             if re.search(SCAN, action["object"]):
@@ -487,7 +571,12 @@ class _Sequence:
                 held
                 and _compatible(held, action)
                 and not self.simultaneous
-                and re.search(r"对准|对正|对齐|预对准|目视引导|扶住|移动到|移动至|移向|伸手", verb)
+                and not held["target"]
+                and not self.interrupted
+                and re.search(r"对准|对正|对齐|预对准|目视引导|扶住|移动到|移动至|移向|伸手|移离", verb)
+                and (
+                    not re.search(r"将|把", verb) or held["object"] in verb or re.search("将其|把它", verb)
+                )
             ):
                 _merge(held, action)
                 if re.search(r"对准|对正|对齐", verb):
@@ -503,10 +592,26 @@ class _Sequence:
     def parse(self, segment):
         hand = segment.get("hand", "")
         for clause in _clauses(segment["text"]):
-            if clause.startswith("同时"):
+            if (
+                self.rows
+                and self.rows[-1]["actionFamily"] == "B"
+                and re.match("^(?:每次(?:仅|只|均|都)?|后续(?:每次)?|按键行程|实际行程|行程)", clause)
+            ):
+                _merge(self.rows[-1], _new(segment, clause, hand), False)
+                continue
+            if (
+                clause.startswith(("一边", "另一边", "同时"))
+                and self.rows
+                and (not clause.startswith("一边") or "一边" in self.rows[-1]["sourceText"])
+            ) or (
+                self.rows
+                and self.rows[-1]["fragments"][-1][0] == segment["id"]
+                and re.search(r"(?:右手|左手)(?:持|握|扶)", self.rows[-1]["fragments"][-1][1])
+                and re.search(HAND, clause)
+            ):
                 self.simultaneous = True
             text = re.sub(
-                r"^(?:然后|之后|接着|最后|随后|同时|再|并且|并|后|接下来|先)+", "", clause
+                r"^(?:一边|另一边|然后|之后|接着|最后|随后|同时|再|并且|并|后|接下来|先)+", "", clause
             ).strip()
             if not text:
                 continue
@@ -520,7 +625,7 @@ class _Sequence:
             if (
                 self.rows
                 and _META.match(text)
-                and not re.search(r"按下|拿取|取出|行走|装入|插入|放入|检查|扫码", text)
+                and not re.search(r"按下|拿取|取出|行走|装入|插入|放入|检查|扫码|转动|旋转|踩下", text)
             ):
                 apply_facts(self.rows[-1], text)
                 _merge(self.rows[-1], _new(segment, text, hand), False)
@@ -537,7 +642,7 @@ class _Sequence:
                 continue
             if self.held and re.fullmatch(rf"(?:{HAND})?(?:{RELEASE})", text):
                 _merge(self.held, _new(segment, text, hand), False)
-                self.held = None
+                self.held = self.tool = None
                 continue
             body = re.search(BODY, text)
             if body and not re.search(WAIT, text):
@@ -558,7 +663,7 @@ class _Sequence:
             # interrupt a transfer even in the absence of punctuation.
             for part in _subgoals(text):
                 action = _new(segment, part, hand)
-                self._accept(_with_evidence(_classify(action, part, self.lex), part))
+                self._accept(_with_evidence(_classify(action, part, self.lex, self.config), part))
 
     def finish(self):
         if self.held and self.held["verb"] == "已持有":
@@ -599,7 +704,7 @@ def _subgoals(text):
     if check and placement and check.end() < placement.start():
         cuts.add(placement.start())
     if pickup:
-        for onward in re.finditer(rf"(?:{SCAN}|对准|按下|拧紧|手拧|敲击|扳动|等待)", text):
+        for onward in re.finditer(rf"(?:{SCAN}|对准|按下|拧紧|旋紧|手拧|敲击|扳动|等待)", text):
             if onward.start() > pickup.end() and not re.match("拧紧枪", text[onward.start() :]):
                 cuts.add(onward.start())
     parts = sorted(cuts)
@@ -619,92 +724,8 @@ def parse_local(segments: list[dict], rules: dict) -> list[dict]:
             if sequence:
                 rows.extend(sequence.finish())
             current = key
-            sequence = _Sequence(lex)
+            sequence = _Sequence(lex, policy(rules))
         sequence.parse(seg)
     if sequence:
         rows.extend(sequence.finish())
     return rows
-
-
-def standardize(action: dict) -> str:
-    """Render only established fields. Never infer a tool return for ambiguous use."""
-
-    def field(key):
-        return str(action.get(key) or "").strip(" ，；。")
-
-    family = field("actionFamily")
-    source = field("sourceText")
-    hand, verb, obj, origin, target, tool, method = map(
-        field, ("hand", "verb", "object", "origin", "target", "tool", "method")
-    )
-    if action.get("evidence") in ("negated", "uncertain") or not family:
-        return (verb if not family and verb else source or verb).rstrip("。") + "。"
-    start = f"从{origin}" if origin else ""
-    motion_match = re.search(rf"(?:{PLACE})$", verb)
-    motion = (
-        motion_match[0]
-        if motion_match
-        else ("放至" if re.search("上|位|区|台|处|旁|侧", target) else "放入")
-    )
-    if family == "A":
-        if obj:
-            phrase = f"{start}拿取{obj}" + (f"{motion}{target}" if target else "")
-            if method and method not in phrase:
-                phrase += f"（{method}）"
-        else:
-            phrase = verb or source
-    elif family == "P":
-        phrase = (f"将{obj}" if obj else "") + motion + target
-        if not obj and not target:
-            phrase = verb or source
-        if method and method != "已持有" and method not in phrase:
-            phrase += f"（{method}）"
-    elif family == "H":
-        instrument = tool or obj
-        if not re.search(r"放回|归位|归还|放还|放到原|放至原|放置回|回架", verb + method + source):
-            return (source or f"使用{instrument}").rstrip("。") + "。"
-        return_verb = verb if verb.startswith("放回") else "放回"
-        purpose = method or (verb if verb not in ("使用", "拿取", return_verb) else "")
-        if purpose in ("扫码", "扫描"):
-            use = f"对准{target}扫码" if target else "扫码"
-        else:
-            use = (f"移至{target}" if target else "") + (purpose if purpose != "定位" else "")
-        phrase = f"{start}拿取{instrument}{use}并{return_verb}" if instrument else source
-    elif family == "K":
-        if verb == "行走":
-            q = action.get("quantity")
-            phrase = (
-                verb
-                + (f"{q:g}米" if isinstance(q, (int, float)) else "")
-                + (f"至{target}" if target else "")
-            )
-        else:
-            phrase = verb + method if verb else source
-    elif family == "VA":
-        hand = ""
-        phrase = (verb or "目视检查") + obj
-        if method and method not in phrase:
-            phrase += f"（{method}）"
-    elif family in ("Z", "B"):
-        phrase = (f"用{tool}" if tool and tool not in obj + verb else "") + verb + obj
-        if target:
-            phrase += "至" + target
-        if method and method not in phrase:
-            phrase += f"（{method}）"
-        q = action.get("quantity")
-        if (
-            q
-            and q != 1
-            and isinstance(q, (int, float))
-            and not re.search(COUNT, phrase)
-            and "Z02" not in action.get("ruleHints", [])
-        ):
-            phrase += f"{q:g}次"
-    else:
-        phrase = source if source and not verb else verb or source
-        hand = ""
-    if not phrase or not (verb or obj or tool or target):
-        phrase = source
-    if hand and hand not in phrase:
-        phrase = hand + phrase
-    return phrase.rstrip("。") + "。"

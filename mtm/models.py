@@ -35,6 +35,26 @@ class Parameters(Record):
     难搬: bool | None = None
 
 
+class Observation(Record):
+    segmentId: str
+    quote: str
+    start: int
+    end: int
+    verb: str
+    object: str
+    hand: str
+    actor: str
+    origin: str
+    target: str
+    tool: str
+    direction: str
+    count: str
+    distance: str
+    completion: str
+    relation: str
+    rejected: list[str]
+
+
 class Action(Record):
     segmentIds: list[str] = Field(default_factory=list)
     station: str = ""
@@ -63,6 +83,9 @@ class Action(Record):
     frequency: Number | None = None
     parameters: Parameters = Field(default_factory=Parameters)
     reparse: bool = False
+    observations: list[Observation] = Field(default_factory=list)
+    repeatRole: Literal["", "first", "following"] = ""
+    confirmation: str = ""
 
     def facts(self):
         data = self.model_dump()

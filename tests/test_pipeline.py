@@ -59,7 +59,8 @@ class RoundTrip(IsolatedAsyncioTestCase):
             inputs=[dict(a["input"], standardDescription="按下绿按钮。", reparse=True)],
         )
         result = recode(sheet, self.rules, self.defaults)
-        self.assertEqual(result["rows"][0]["code"], "BA2")
+        self.assertEqual(result["rows"][0]["code"], "")
+        self.assertEqual(result["rows"][0]["reviewStatus"], "类别冲突")
         result["rows"][0]["station"] = "=123"
         exported = list(csv.DictReader(io.StringIO(serialize(result, "csv", {}).decode("utf-8-sig"))))
         self.assertEqual(exported[0]["工站"], "'=123")

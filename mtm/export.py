@@ -14,6 +14,9 @@ COLUMNS = dict(
     standardDescription="MTM 标准动作描述",
     actionFamily="动作类别",
     code="MTM-UAS 代码",
+    finalCode="最终代码",
+    eligible="可计入",
+    reviewStatus="审核状态",
     quantity="数量",
     frequency="频率",
     status="状态",
@@ -26,6 +29,8 @@ COLUMNS = dict(
     ruleVersion="规则版本",
     trace="证据",
     input="结构化动作输入",
+    semantics="动作语义",
+    audit="独立审核",
 )
 
 
@@ -45,6 +50,7 @@ def serialize(result, fmt, defaults):
             "defaults": defaults,
             "segments": result["segments"],
             "rows": result["rows"],
+            "excluded": result["excluded"],
         }
         return json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False).encode("utf-8")
     output = io.StringIO(newline="")

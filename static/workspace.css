@@ -252,3 +252,17 @@ td {border-bottom:1px solid var(--soft);padding:11px 7px;vertical-align:middle;o
 @media (prefers-reduced-motion:no-preference) {
   button,.link {transition:background-color .12s,color .12s}
 }
+
+.review-bar {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:5px 16px;min-height:34px;background:#f5f8fb;color:#3d566d;font-size:12px;border-block:1px solid var(--soft)}
+.review-bar .link {padding:2px 4px}
+.grid tr[data-blocked=true] td:first-child {box-shadow:inset 3px 0 #c83b36}
+.grid tr[data-blocked=true] .param-link {color:#9a302c}
+.grid tr[data-blocked=true][aria-selected=true] {background:#fff2ee}
+#approve {color:#006950}
+.detail-head {flex-wrap:wrap}
+.status-col {width:112px}
+@media (max-width:650px) {
+  .review-bar {padding-inline:10px}
+  .detail-head .step {display:none}
+  .status-col {width:100px}
+}

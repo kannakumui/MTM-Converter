@@ -3,7 +3,6 @@
 import re
 from collections import Counter, defaultdict
 
-from .semantic import CHECK, CONTROL, PICK, PLACE, PRESS, WAIT
 from .semantic_facts import review
 
 PRONOUN = re.compile(r"将其|把它|将它|该件|此零件|该零件|将之")
@@ -108,30 +107,3 @@ def build_traces(actions, by_id, rules):
             )
         )
     return traces
-
-
-def consistency(a, text):
-    """Detect strong contradictions. A conflict blocks final coding."""
-    family = a["actionFamily"]
-    problem = False
-    if (
-        family
-        and re.search(r"按下|按动|按压|踩下|拨动", text)
-        and re.search(CONTROL, text)
-        and not re.search(PICK, text)
-    ):
-        problem = family not in ("B", "Z")
-    elif family and re.search(WAIT, text) and not re.search(PICK + "|" + PRESS, text):
-        problem = family != "PROC"
-    elif family and re.search(PICK, text) and re.search(PLACE, text):
-        problem = family not in ("A", "H")
-    elif family and re.search(r"^独立目检|^目视检查|^独立检查", text):
-        problem = family != "VA"
-    if problem:
-        review(a, "标准描述与动作类别不一致，请修改描述或类别")
-    if family == "A" and a["quote"] and not a["target"] and not a["issue"] and "P01" not in a["ruleHints"]:
-        review(a, "取放目标未明确，请核实是否有后续动作")
-    if family == "A" and a["quote"] and re.search(CHECK, a["quote"]) and re.search(PLACE, a["quote"]):
-        review(a, "检查可能中断了取放，请核实是否需要拆分")
-    if not text.strip(" 。"):
-        review(a, "请填写有效动作描述")

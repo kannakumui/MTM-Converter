@@ -12,7 +12,7 @@ from .models import Provider
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = Path(os.environ.get("MTM_RUNTIME", ROOT / ".runtime"))
 BUNDLE = ROOT / "rules" / "mtm-uas.json"
-ARCHIVE = ROOT.parent / "MTM-Converter-1.0.zip"
+ARCHIVE = ROOT.parent / "MTM-Converter-1.0-RC1.zip"
 PREVIEW = os.getenv("MTM_PREVIEW_HOST", "")
 
 
@@ -85,7 +85,7 @@ class Store:
             defaults=self.defaults,
             rules=self.rules,
             engine="GoRules ZEN",
-            version="1.0",
+            version="1.0-RC1",
             downloadUrl="/download" if ARCHIVE.is_file() else "",
         )
 
