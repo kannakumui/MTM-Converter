@@ -1,0 +1,503 @@
+{
+  "predictionSHA256": "5ec8249e4e1fb070d3db7d474376c4401e902d709fa220201c5ebccf5a53fba3",
+  "upstreamSHA256": "a6b08ef2c7e242c643fca52eb8680e07632da6bbe8fdc2abb863ebd44c951c67",
+  "referenceSHA256": "076d19f1e88074d9d1f764e8f5842f1f5148363e5e9fa3ee58fc02fedad6290e",
+  "model": "Qwen3-1.7B",
+  "batches": 6,
+  "tokens": 4551,
+  "segments": 23,
+  "rows": 16,
+  "reviewCounts": {
+    "缺少必要参数": 4,
+    "语义存在歧义": 8,
+    "需要人工审核": 4
+  },
+  "blocked": 14,
+  "proposed": {
+    "AA2": 1,
+    "PA2": 1
+  },
+  "final": {},
+  "referenceRows": 22,
+  "referenceGroups": 5,
+  "referenceStatus": {
+    "确认": 5,
+    "待确认-假设": 9,
+    "待确认-补全": 6,
+    "需核实": 2
+  },
+  "referenceTMU": 1035,
+  "fullStationTimeDeviation": null,
+  "actionAccuracy": null,
+  "qualification": "无逐事件对齐表，待审记录不能计为已完成的工序。参见定性对照报告。",
+  "decisions": [
+    {
+      "segments": [
+        "s1"
+      ],
+      "stepId": "1",
+      "family": "K",
+      "ruleIds": [
+        "K01"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {
+        "类型": "行走或符合条件的转身及台阶"
+      },
+      "reviewStatus": "缺少必要参数",
+      "reviewReason": "请填写行走米数、独立转身次数或台阶数；需要实际行走米数",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s2"
+      ],
+      "stepId": "2",
+      "family": "",
+      "ruleIds": [
+        "A02"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "语义存在歧义",
+      "reviewReason": "缺少可独立判定的动作类别；动作发生情况、对象或必要条件尚未证实；核实是否直接操控把手或需抓握、调整和放置，不能按整门重量推定；请确认动作类别与独立操作目的",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s3"
+      ],
+      "stepId": "3",
+      "family": "",
+      "ruleIds": [
+        "L02"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "语义存在歧义",
+      "reviewReason": "缺少可独立判定的动作类别；动作发生情况、对象或必要条件尚未证实；核实是否独立拆袋或辅助扶持，不能依帧数确定次数；请确认动作类别与独立操作目的；请核实拆袋方式与动作次数",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s4"
+      ],
+      "stepId": "4",
+      "family": "A",
+      "ruleIds": [
+        "A01"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "缺少必要参数",
+      "reviewReason": "请明确取物后的目标位置或独立目的；取物后的目标位置或独立目的需核实",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "stepId": "6",
+      "family": "A",
+      "ruleIds": [
+        "A01",
+        "P1:AA"
+      ],
+      "code": "AA2",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": 1,
+      "frequency": 1,
+      "parameters": {
+        "重量档": "轻",
+        "抓取": "容易",
+        "放置": "大约",
+        "距离档": 2
+      },
+      "reviewStatus": "需要人工审核",
+      "reviewReason": "核实同一对象的连续控制及手别改变",
+      "assumptions": [
+        "重量档=轻（默认）",
+        "抓取=容易（默认）",
+        "放置=大约（默认）",
+        "距离档=2（默认）",
+        "数量=1（默认）",
+        "频率=1（默认）",
+        "手别双手 → 右手，按同一对象持续控制处理"
+      ],
+      "before": "通过",
+      "after": "通过",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s9"
+      ],
+      "stepId": "9",
+      "family": "",
+      "ruleIds": [
+        "L03"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "语义存在歧义",
+      "reviewReason": "缺少可独立判定的动作类别；动作发生情况、对象或必要条件尚未证实；请确认动作类别与独立操作目的",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s10"
+      ],
+      "stepId": "10",
+      "family": "",
+      "ruleIds": [
+        "L03"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "语义存在歧义",
+      "reviewReason": "缺少可独立判定的动作类别；动作发生情况、对象或必要条件尚未证实；按压与调整的目的和先后不明，请核实是否为放置的一部分或独立执行；请确认动作类别与独立操作目的",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s11"
+      ],
+      "stepId": "11",
+      "family": "",
+      "ruleIds": [
+        "L03"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "语义存在歧义",
+      "reviewReason": "缺少可独立判定的动作类别；动作发生情况、对象或必要条件尚未证实；请确认动作类别与独立操作目的",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s14"
+      ],
+      "stepId": "14",
+      "family": "",
+      "ruleIds": [
+        "L02"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "语义存在歧义",
+      "reviewReason": "缺少可独立判定的动作类别；动作发生情况、对象或必要条件尚未证实；核实是否独立拆袋或辅助扶持，不能依帧数确定次数；请确认动作类别与独立操作目的；请核实拆袋方式与动作次数",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s15",
+        "s16"
+      ],
+      "stepId": "15",
+      "family": "A",
+      "ruleIds": [
+        "A01",
+        "A03"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "缺少必要参数",
+      "reviewReason": "请明确取物后的目标位置或独立目的；双手同时处理不同对象，核实第二手控制要求，避免重复计数；取物后的目标位置或独立目的需核实",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "s15-10",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s16"
+      ],
+      "stepId": "16",
+      "family": "P",
+      "ruleIds": [
+        "P01",
+        "A03"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "需要人工审核",
+      "reviewReason": "请确认此前是否已持有对象，或应与拿取合并；双手同时处理不同对象，核实第二手控制要求，避免重复计数；模型遗漏或未能定位动作，请核实原文",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "s15-10",
+      "source": "原文补入 · 模型缺少可核对的动作"
+    },
+    {
+      "segments": [
+        "s17",
+        "s18"
+      ],
+      "stepId": "17",
+      "family": "P",
+      "ruleIds": [
+        "P01",
+        "P1:PA"
+      ],
+      "code": "PA2",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": 1,
+      "frequency": 1,
+      "parameters": {
+        "放置": "大约",
+        "距离档": 2
+      },
+      "reviewStatus": "需要人工审核",
+      "reviewReason": "请核对默认参数",
+      "assumptions": [
+        "放置=大约（默认）",
+        "距离档=2（默认）",
+        "数量=1（默认）",
+        "频率=1（默认）"
+      ],
+      "before": "通过",
+      "after": "通过",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s19"
+      ],
+      "stepId": "19",
+      "family": "",
+      "ruleIds": [
+        "L03"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "语义存在歧义",
+      "reviewReason": "缺少可独立判定的动作类别；动作发生情况、对象或必要条件尚未证实；请确认动作类别与独立操作目的",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s20"
+      ],
+      "stepId": "20",
+      "family": "",
+      "ruleIds": [
+        "L03"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "语义存在歧义",
+      "reviewReason": "缺少可独立判定的动作类别；动作发生情况、对象或必要条件尚未证实；请确认动作类别与独立操作目的",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s21"
+      ],
+      "stepId": "21",
+      "family": "P",
+      "ruleIds": [
+        "P01"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {},
+      "reviewStatus": "需要人工审核",
+      "reviewReason": "请确认此前是否已持有对象，或应与拿取合并",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    },
+    {
+      "segments": [
+        "s23"
+      ],
+      "stepId": "23",
+      "family": "K",
+      "ruleIds": [
+        "K01"
+      ],
+      "code": "",
+      "finalCode": "",
+      "eligible": false,
+      "quantity": null,
+      "frequency": null,
+      "parameters": {
+        "类型": "行走或符合条件的转身及台阶"
+      },
+      "reviewStatus": "缺少必要参数",
+      "reviewReason": "请填写行走米数、独立转身次数或台阶数；需要实际行走米数",
+      "assumptions": [],
+      "before": "阻断",
+      "after": "未执行",
+      "parallelGroup": "",
+      "source": "AI 观察 · 原文与规则复核"
+    }
+  ],
+  "excluded": [
+    {
+      "segmentId": "s5",
+      "start": 0,
+      "end": 16,
+      "completion": "伴随",
+      "negated": false,
+      "reason": "保留扶持、伸手或离手证据，未证实独立目的，不另计工序",
+      "ruleIds": [
+        "N02",
+        "L02"
+      ],
+      "eligible": false
+    },
+    {
+      "segmentId": "s12",
+      "start": 0,
+      "end": 15,
+      "completion": "伴随",
+      "negated": false,
+      "reason": "保留扶持、伸手或离手证据，未证实独立目的，不另计工序",
+      "ruleIds": [
+        "N02",
+        "L02"
+      ],
+      "eligible": false
+    },
+    {
+      "segmentId": "s13",
+      "start": 0,
+      "end": 9,
+      "completion": "伴随",
+      "negated": false,
+      "reason": "保留扶持、伸手或离手证据，未证实独立目的，不另计工序",
+      "ruleIds": [
+        "N02",
+        "L02"
+      ],
+      "eligible": false
+    },
+    {
+      "segmentId": "s17",
+      "start": 0,
+      "end": 9,
+      "completion": "伴随",
+      "negated": false,
+      "reason": "保留扶持、伸手或离手证据，未证实独立目的，不另计工序",
+      "ruleIds": [
+        "N02",
+        "L02"
+      ],
+      "eligible": false
+    },
+    {
+      "segmentId": "s22",
+      "start": 0,
+      "end": 21,
+      "completion": "伴随",
+      "negated": false,
+      "reason": "保留扶持、伸手或离手证据，未证实独立目的，不另计工序",
+      "ruleIds": [
+        "N02",
+        "L02"
+      ],
+      "eligible": false
+    }
+  ]
+}

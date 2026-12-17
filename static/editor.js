@@ -61,9 +61,7 @@ export function editAction(index, recode, adding = false) {
   const item=adding ? newInput() : list[index];
   if(adding && row) {item.station=row.station; item.groupId=row.groupId;}
   const phrase=adding?'':row.standardDescription;
-  const needsReview = item.issue || item.evidence!=='explicit';
   const issue=adding?'':(row.reviewReason || item.issue || '');
-  const evidenceNames={negated:'原文含否定',inferred:'待确认的补全',uncertain:'动作有待核实'};
   openPanel(adding?'插入动作':'编辑动作 · '+row.stepId,`
     <form id="action-form">
       <div class="fields">
@@ -79,14 +77,13 @@ export function editAction(index, recode, adding = false) {
       <div id="param-grid" class="fields"></div>
       <div id="edit-note" class="hint"></div>
       ${issue?`<div class="review-message">${h(issue)}</div>`:''}
-      ${needsReview?`<label class="check"><input id="clear-issue" type="checkbox"><span>已核实动作和类别，解除“${h(evidenceNames[item.evidence] || '待核实')}”限制</span></label>`:''}
       <label class="check" id="reparse-label" hidden><input type="checkbox" id="parse-phrase"><span>根据新描述自动重新解析类别和动作信息</span></label>
       ${buttons('保存并重新编码')}
     </form>`);
   const family=$('edit-family');
   function changeFields() {
     parameterFields(family.value,family.value===item.actionFamily?item.parameters:{});
-    $('edit-note').textContent=state.config.rules.句型[family.value]?.距离依据 || '可根据原始描述自动解析，或手动指定动作类别。';
+    $('edit-note').textContent=(item.repeatRole==='following'?'核实实际行程。单向执行选“一个动作”，双向循环选“动作次序”。':'')+(state.config.rules.句型[family.value]?.距离依据 || '可根据原始描述自动解析，或手动指定动作类别。');
   }
   changeFields();
   family.onchange=()=>{
@@ -114,10 +111,6 @@ export function editAction(index, recode, adding = false) {
     action.quantity=q;
     action.frequency=f;
     action.parameters=paramValues();
-    if($('clear-issue')?.checked){
-      action.evidence='explicit';
-      action.issue='';
-    }
     action.reparse=$('parse-phrase').checked || (adding && !family.value);
     if(action.reparse && !action.standardDescription) action.standardDescription=action.sourceText;
     const next=adding ? (row ? index+1 : 0) : index;

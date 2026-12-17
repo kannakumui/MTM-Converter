@@ -39,7 +39,7 @@ function reflect() {
   $('source').classList.toggle('json',$('format').value==='json');
   $('source-count').textContent=value.length.toLocaleString('zh-CN')+' 字符';
   $('clear').disabled=!value && !state.rows.length;
-  $('outdated').hidden=!different() || !state.rows.length;
+  $('outdated').hidden=!different() || (!state.rows.length && !state.excluded.length);
   $('outdated').textContent='输入已更改，当前表格仍为上次结果。请重新转换以更新。';
   if(!controller) $('run').disabled=$('nav-convert').disabled=!value.trim();
 }
@@ -88,6 +88,7 @@ function showResults(result, index=0) {
   if(result.segments) state.segments=result.segments;
   if(result.mode) state.resultMode=result.mode;
   state.rows=result.rows;
+  state.excluded=result.excluded||[];
   state.version=result.version;
   state.selected=index;
   state.warnings=result.warnings||[];
@@ -104,7 +105,7 @@ async function recode(list, index, edited=true) {
   if(state.busy) return;
   pending(true);
   try {
-    const result=list.length?await api('recode',{inputs:list,segments:state.segments}):{rows:[]};
+    const result=await api('recode',{inputs:list,segments:state.segments});
     if ($('panel').open) closePanel();
     if(edited) state.edited=true;
     showResults(result,index);
@@ -115,7 +116,8 @@ async function recode(list, index, edited=true) {
       if(a.bottom>b.bottom) wrap.scrollTop+=a.bottom-b.bottom;
       if(a.top<b.top+42) wrap.scrollTop-=b.top+42-a.top;
     }
-    if(!edited) toast('已按当前规则重新编码');
+    if(state.rows.some(r=>r.audit.invalidated)) toast('动作或条件有变，原确认已失效，请重新核实');
+    else if(!edited) toast('已按当前规则重新审核');
   } catch (error) {
     renderRows();
     alertUser(error);
@@ -188,12 +190,12 @@ function exportMenu(value) {
 }
 async function exportFile(format) {
   exportMenu(false);
-  if(state.busy || !state.rows.length) return;
+  if(state.busy || (!state.rows.length && !state.excluded.length)) return;
   if(different() && !confirm('原始输入已更改。是否仍要导出当前结果表？')) return;
   pending(true);
   try{
     const blob=await api('export',{format,segments:state.segments,inputs:inputs()},{download:true});
-    const name=(state.rows[0].station || '动作明细').replace(/[\\/:*?"<>|]/g,'-');
+    const name=(state.rows[0]?.station || state.segments[0]?.station || '动作明细').replace(/[\\/:*?"<>|]/g,'-');
     saveBlob(blob,'MTM-UAS_'+name+'.'+format);
   } catch(error){alertUser(error);}
   finally {pending(false);}
@@ -283,7 +285,7 @@ async function init() {
     state.lastInput=restored.lastInput;
     state.edited=restored.edited;
     state.resultMode=restored.resultMode;
-    if(restored.inputs.length) {
+    if(restored.inputs.length || state.segments?.length) {
       await recode(restored.inputs,restored.selected,false);
     } else showResults({rows:[]});
   } else {

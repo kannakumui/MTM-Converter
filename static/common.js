@@ -4,7 +4,7 @@ export const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
 }[ch]));
 export const copy = value => structuredClone(value);
 export const state = {
-  config:null, segments:[], rows:[], selected:0, mode:'local', lastInput:null,
+  config:null, segments:[], excluded:[], rows:[], selected:0, mode:'local', lastInput:null,
   warnings:[], edited:false, busy:false, example:false, resultMode:'', version:''
 };
 
@@ -57,7 +57,8 @@ export function families(value, long = false) {
 
 export function lineStatus(row) {
   const css = {确认:'ok','待确认-假设':'assumed','待确认-补全':'inferred',需核实:'review'};
-  return `<span class="status ${css[row.status] ?? 'review'}">${escape(row.status)}</span>`;
+  const label = row.actionFamily==='PROC' && !row.audit.issues.length?'过程单列':row.status==='待确认-假设'?'待确认-假设':row.reviewStatus;
+  return `<span title="${escape([row.reviewStatus,row.reviewReason].filter(Boolean).join(' · '))}" class="status ${css[row.status] ?? 'review'}">${escape(label)}</span>`;
 }
 
 export const pairs = object => Object.entries(object ?? {}).map(([key, value]) =>

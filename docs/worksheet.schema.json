@@ -1,5 +1,4 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "Action": {
       "additionalProperties": false,
@@ -189,9 +188,128 @@
           "default": false,
           "title": "Reparse",
           "type": "boolean"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "repeatRole": {
+          "default": "",
+          "enum": [
+            "",
+            "first",
+            "following"
+          ],
+          "title": "Repeatrole",
+          "type": "string"
+        },
+        "confirmation": {
+          "default": "",
+          "title": "Confirmation",
+          "type": "string"
         }
       },
       "title": "Action",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "segmentId": {
+          "title": "Segmentid",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "title": "End",
+          "type": "integer"
+        },
+        "verb": {
+          "title": "Verb",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "string"
+        },
+        "hand": {
+          "title": "Hand",
+          "type": "string"
+        },
+        "actor": {
+          "title": "Actor",
+          "type": "string"
+        },
+        "origin": {
+          "title": "Origin",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "direction": {
+          "title": "Direction",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "string"
+        },
+        "distance": {
+          "title": "Distance",
+          "type": "string"
+        },
+        "completion": {
+          "title": "Completion",
+          "type": "string"
+        },
+        "relation": {
+          "title": "Relation",
+          "type": "string"
+        },
+        "rejected": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rejected",
+          "type": "array"
+        }
+      },
+      "required": [
+        "segmentId",
+        "quote",
+        "start",
+        "end",
+        "verb",
+        "object",
+        "hand",
+        "actor",
+        "origin",
+        "target",
+        "tool",
+        "direction",
+        "count",
+        "distance",
+        "completion",
+        "relation",
+        "rejected"
+      ],
+      "title": "Observation",
       "type": "object"
     },
     "Parameters": {

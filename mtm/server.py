@@ -14,7 +14,7 @@ from .models import ConvertRequest, ExportRequest, Provider, Record, Worksheet
 from .pipeline import convert, recode
 from .settings import ARCHIVE, PREVIEW, ROOT, Store
 
-app = FastAPI(title="MTM Converter", version="1.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="MTM Converter", version="1.0-RC1", docs_url=None, redoc_url=None)
 state = Store()
 HOSTS = {"localhost", "127.0.0.1", "::1", "testserver"}
 if PREVIEW:
@@ -120,8 +120,8 @@ async def ping():
     )
     return {
         "message": f"已收到 {state.conf.model} 的结构化响应，原文校验通过"
-        if result["rows"]
-        else "未取得有效动作"
+        if any(obs["verb"] for row in result["rows"] for obs in row["input"]["observations"])
+        else "模型返回的动作未通过原文校验，请检查所选模型"
     }
 
 

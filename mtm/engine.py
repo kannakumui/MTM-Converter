@@ -8,6 +8,8 @@ from functools import lru_cache
 
 import zen
 
+from .policy import validate_policy
+
 # Independent P1 boundary. An imported whitelist may narrow the card, never extend it.
 _DISTANCE_BASES = {
     "A": ("AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH", "AJ", "AK", "AL", "AM", "AN"),
@@ -152,6 +154,7 @@ def _validate_library(rules):
         if signature in seen:
             raise ValueError(f"编码条件第 {index} 行与其他行冲突，请检查重复条件")
         seen.add(signature)
+    validate_policy(rules)
     _decision(_table_key(rows))
 
 
@@ -314,6 +317,8 @@ def encode(action: dict, defaults: dict, rules: dict) -> dict:
         if not _number(value) or value <= 0:
             errors.append(f"{key}必须是正数")
 
+    if family == "B" and output["quantity"] != 1:
+        errors.append("B01 首次启动只计一次，后续动作须单独判定")
     rows = rules["编码"]["条件表"]
     allowed = _PPT_CODES.intersection(rules["编码"]["允许清单"])
     if not errors:

@@ -1,39 +1,16 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
     "actions": {
       "items": {
         "additionalProperties": false,
         "properties": {
-          "segmentIds": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Segmentids",
-            "type": "array"
+          "segmentId": {
+            "title": "Segmentid",
+            "type": "string"
           },
           "quote": {
             "title": "Quote",
-            "type": "string"
-          },
-          "actionFamily": {
-            "enum": [
-              "A",
-              "P",
-              "H",
-              "B",
-              "Z",
-              "K",
-              "VA",
-              "PROC",
-              ""
-            ],
-            "title": "Actionfamily",
-            "type": "string"
-          },
-          "hand": {
-            "title": "Hand",
             "type": "string"
           },
           "verb": {
@@ -42,6 +19,14 @@
           },
           "object": {
             "title": "Object",
+            "type": "string"
+          },
+          "hand": {
+            "title": "Hand",
+            "type": "string"
+          },
+          "actor": {
+            "title": "Actor",
             "type": "string"
           },
           "origin": {
@@ -56,53 +41,56 @@
             "title": "Tool",
             "type": "string"
           },
-          "method": {
-            "title": "Method",
+          "direction": {
+            "title": "Direction",
             "type": "string"
           },
-          "actor": {
-            "title": "Actor",
+          "count": {
+            "title": "Count",
             "type": "string"
           },
-          "evidence": {
+          "distance": {
+            "title": "Distance",
+            "type": "string"
+          },
+          "completion": {
             "enum": [
-              "explicit",
-              "uncertain",
-              "inferred",
-              "negated"
+              "完成",
+              "进行中",
+              "计划",
+              "否定",
+              "条件",
+              "不确定"
             ],
-            "title": "Evidence",
+            "title": "Completion",
             "type": "string"
           },
-          "parallelGroup": {
-            "title": "Parallelgroup",
-            "type": "string"
-          },
-          "subtype": {
-            "title": "Subtype",
-            "type": "string"
-          },
-          "issue": {
-            "title": "Issue",
+          "relation": {
+            "enum": [
+              "顺序",
+              "同时",
+              "重复",
+              "不明"
+            ],
+            "title": "Relation",
             "type": "string"
           }
         },
         "required": [
-          "segmentIds",
+          "segmentId",
           "quote",
-          "actionFamily",
-          "hand",
           "verb",
           "object",
+          "hand",
+          "actor",
           "origin",
           "target",
           "tool",
-          "method",
-          "actor",
-          "evidence",
-          "parallelGroup",
-          "subtype",
-          "issue"
+          "direction",
+          "count",
+          "distance",
+          "completion",
+          "relation"
         ],
         "title": "Unit",
         "type": "object"
