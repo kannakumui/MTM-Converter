@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "segmentIds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Segmentids",
+          "type": "array"
+        },
+        "station": {
+          "default": "",
+          "title": "Station",
+          "type": "string"
+        },
+        "groupId": {
+          "default": "",
+          "title": "Groupid",
+          "type": "string"
+        },
+        "stepId": {
+          "default": "",
+          "title": "Stepid",
+          "type": "string"
+        },
+        "timestamp": {
+          "default": "",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "sourceText": {
+          "default": "",
+          "title": "Sourcetext",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        },
+        "analysisSource": {
+          "default": "",
+          "title": "Analysissource",
+          "type": "string"
+        },
+        "fragments": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Fragments",
+          "type": "array"
+        },
+        "standardDescription": {
+          "default": "",
+          "title": "Standarddescription",
+          "type": "string"
+        },
+        "actionFamily": {
+          "default": "",
+          "enum": [
+            "A",
+            "P",
+            "H",
+            "B",
+            "Z",
+            "K",
+            "VA",
+            "PROC",
+            ""
+          ],
+          "title": "Actionfamily",
+          "type": "string"
+        },
+        "actor": {
+          "default": "",
+          "title": "Actor",
+          "type": "string"
+        },
+        "hand": {
+          "default": "",
+          "title": "Hand",
+          "type": "string"
+        },
+        "verb": {
+          "default": "",
+          "title": "Verb",
+          "type": "string"
+        },
+        "object": {
+          "default": "",
+          "title": "Object",
+          "type": "string"
+        },
+        "origin": {
+          "default": "",
+          "title": "Origin",
+          "type": "string"
+        },
+        "target": {
+          "default": "",
+          "title": "Target",
+          "type": "string"
+        },
+        "tool": {
+          "default": "",
+          "title": "Tool",
+          "type": "string"
+        },
+        "method": {
+          "default": "",
+          "title": "Method",
+          "type": "string"
+        },
+        "parallelGroup": {
+          "default": "",
+          "title": "Parallelgroup",
+          "type": "string"
+        },
+        "evidence": {
+          "default": "explicit",
+          "enum": [
+            "explicit",
+            "uncertain",
+            "inferred",
+            "negated"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "issue": {
+          "default": "",
+          "title": "Issue",
+          "type": "string"
+        },
+        "ruleHints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rulehints",
+          "type": "array"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "frequency": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frequency"
+        },
+        "parameters": {
+          "$ref": "#/$defs/Parameters"
+        },
+        "reparse": {
+          "default": false,
+          "title": "Reparse",
+          "type": "boolean"
+        }
+      },
+      "title": "Action",
+      "type": "object"
+    },
+    "Parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "重量档": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "重量档"
+        },
+        "重量kg": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "重量Kg"
+        },
+        "距离档": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "距离档"
+        },
+        "距离cm": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "距离Cm"
+        },
+        "抓取": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "抓取"
+        },
+        "放置": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "放置"
+        },
+        "类型": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "类型"
+        },
+        "难搬": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "难搬"
+        }
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "station": {
+          "default": "",
+          "title": "Station",
+          "type": "string"
+        },
+        "groupId": {
+          "default": "",
+          "title": "Groupid",
+          "type": "string"
+        },
+        "stepId": {
+          "default": "",
+          "title": "Stepid",
+          "type": "string"
+        },
+        "timestamp": {
+          "default": "",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "hand": {
+          "default": "",
+          "title": "Hand",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Segment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/Segment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "title": "Inputs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inputs"
+  ],
+  "title": "Worksheet",
+  "type": "object"
+}

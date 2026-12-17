@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "segmentIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Segmentids",
+            "type": "array"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "actionFamily": {
+            "enum": [
+              "A",
+              "P",
+              "H",
+              "B",
+              "Z",
+              "K",
+              "VA",
+              "PROC",
+              ""
+            ],
+            "title": "Actionfamily",
+            "type": "string"
+          },
+          "hand": {
+            "title": "Hand",
+            "type": "string"
+          },
+          "verb": {
+            "title": "Verb",
+            "type": "string"
+          },
+          "object": {
+            "title": "Object",
+            "type": "string"
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "actor": {
+            "title": "Actor",
+            "type": "string"
+          },
+          "evidence": {
+            "enum": [
+              "explicit",
+              "uncertain",
+              "inferred",
+              "negated"
+            ],
+            "title": "Evidence",
+            "type": "string"
+          },
+          "parallelGroup": {
+            "title": "Parallelgroup",
+            "type": "string"
+          },
+          "subtype": {
+            "title": "Subtype",
+            "type": "string"
+          },
+          "issue": {
+            "title": "Issue",
+            "type": "string"
+          }
+        },
+        "required": [
+          "segmentIds",
+          "quote",
+          "actionFamily",
+          "hand",
+          "verb",
+          "object",
+          "origin",
+          "target",
+          "tool",
+          "method",
+          "actor",
+          "evidence",
+          "parallelGroup",
+          "subtype",
+          "issue"
+        ],
+        "title": "Unit",
+        "type": "object"
+      },
+      "title": "Actions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "actions"
+  ],
+  "title": "Extraction",
+  "type": "object"
+}

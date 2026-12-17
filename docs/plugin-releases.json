@@ -1,0 +1,23 @@
+{
+  "mtm-uas-case-review": {
+    "plugin_id": "plugins_6b234c314d948191bcc4bf3517991e7f",
+    "version": "1.0.0",
+    "current_release_id": "splugrel_6b234c33e6ec8191b4d6e4b4464084a7",
+    "skills": {
+      "skills/mtm-uas-case-review/SKILL.md": "05ae8ac3d9dc302f370f70e6ed3a28ae4a1842ab8238639bd986a46f61483f69",
+      "skills/llm-evaluation/SKILL.md": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39",
+      "skills/prompt-engineering-patterns/SKILL.md": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329"
+    }
+  },
+  "mtm-uas-action-parsing": {
+    "plugin_id": "plugins_6b234c2296988191aee3cd28a818bbc4",
+    "version": "1.0.0",
+    "current_release_id": "splugrel_6b234c253a2c819190fb0457f1ab540f",
+    "skills": {
+      "skills/mtm-uas-action-parsing/SKILL.md": "d119441018f810190e7e881eba774edff74bb1bd908008a4db00cadcf8b1dfdb",
+      "skills/llm-structured-output/SKILL.md": "5a060b2ff84720f7091ae52e95136304eb5dd7e85683a5933ba207f4df41b188",
+      "skills/domain-modeling/SKILL.md": "8613d4ecbe203684bf204153248ba03a93c99adfc1839a4df94496b631566c2b",
+      "skills/json-schema-manual/SKILL.md": "2bb7bb1d5d9c628f42e05b4c00a4f9801aee5bcfb6cd4dd07e48fbdc81d243db"
+    }
+  }
+}

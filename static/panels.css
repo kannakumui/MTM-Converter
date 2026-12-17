@@ -1,0 +1,72 @@
+dialog {
+  width:min(680px,calc(100vw - 26px));max-width:100%;max-height:92vh;max-height:92dvh;
+  border:1px solid #c6d2de;border-radius:8px;padding:0;color:var(--ink);
+  box-shadow:0 14px 50px #14263830;overflow:hidden;
+}
+dialog[open] {display:flex;flex-direction:column}
+dialog::backdrop {background:#0a203861}
+dialog.settings {width:min(790px,calc(100vw - 26px))}
+dialog.danger {width:min(450px,calc(100vw - 26px))}
+dialog>header {display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);flex:none}
+dialog>header h2 {font-size:18px;overflow:hidden;text-overflow:ellipsis}
+#close-dialog {margin-right:-6px}
+#dialog-content {padding:20px 24px 0;overflow:auto;overscroll-behavior:contain}
+#dialog-error,.review-message {overflow-wrap:anywhere;color:#a23026;background:#fff0ed;padding:10px 22px;max-height:20vh;overflow:auto;flex:none}
+.review-message {padding:10px 14px;margin-top:12px;font-size:13px}
+form {line-height:1.6}
+fieldset {border:0;min-width:0;padding:0}
+fieldset:disabled :is(input,select),.field textarea:read-only {background:#f3f6f9;color:#627286}
+.actions,.tabs,.test-line,.setting-line,.rule-title,.check {display:flex;align-items:center}
+.actions {position:sticky;bottom:0;z-index:3;gap:10px;justify-content:flex-end;margin-top:20px;border-top:1px solid var(--line);padding:14px 0;background:white}
+.actions button {padding:9px 16px;border-color:var(--line)}
+.actions button.primary {border-color:var(--blue)}
+.danger button.primary {background:#b22724;border-color:#b22724}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+#param-grid:not(:empty) {margin-top:14px}
+.wide {grid-column:1/-1}
+.quote {white-space:pre-wrap;margin:12px 0;padding:12px 16px;background:#f3f7fb;overflow-wrap:anywhere;color:#324e66;border-left:3px solid var(--blue)}
+.hint {font-size:13px;line-height:1.7;color:var(--muted);margin:14px 0}
+.hint:first-child {margin-top:0}
+.check {cursor:pointer;gap:8px;align-items:flex-start;margin-top:12px}
+.check:first-child {margin-top:0;font-weight:600}
+.check input {margin:3px 0 0}
+.trace {padding-bottom:20px;overflow-wrap:anywhere}
+.trace dl {display:grid;grid-template-columns:110px minmax(0,1fr);margin:12px 0 0}
+.trace dt,.trace dd {margin:0;padding:8px 0;border-bottom:1px solid var(--soft);white-space:pre-line}
+.trace dt {color:var(--muted)}
+.trace h3,.trace summary {margin:18px 0 7px;font-weight:600;font-size:15px}
+.trace summary {cursor:pointer;color:var(--blue)}
+.trace p {line-height:1.65;margin:6px 0;white-space:pre-line}
+.tabs {position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);margin:-20px -24px 20px;padding:0 24px;background:white}
+.tabs button {padding:14px 16px;border-bottom:2px solid transparent;border-radius:0}
+.tabs button[aria-pressed=true] {font-weight:600;color:var(--blue);border-bottom-color:var(--blue)}
+.download {margin-left:auto;font-size:13px}
+.setting-line {margin-top:16px;gap:12px}
+.setting-line b {font-size:13px}
+.test-line {gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.test-line button {border-color:var(--line)}
+#reset-values {margin-top:14px}
+.rule-title {gap:8px;flex-wrap:wrap}
+.rule-title strong {margin-right:auto;overflow-wrap:anywhere}
+.rule-controls {display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:14px 0}
+.library {border:1px solid var(--line);height:min(41vh,430px);overflow:auto;border-radius:4px}
+.library th,.library td {padding:10px;vertical-align:top}
+.library td:first-child {color:var(--strong);font-weight:600;white-space:nowrap}
+@media (max-width:680px) {
+  dialog>header {padding:10px 14px}
+  #dialog-content {padding:14px 14px 0}
+  .fields {gap:12px}
+  .tabs {margin:-14px -14px 14px;padding:0 10px;gap:0;flex-wrap:wrap}
+  .tabs button {padding:11px 7px;font-size:13px}
+  .tabs .download {padding:7px 3px;font-size:12px}
+  .tabs .download .icon {display:none}
+  .rule-title strong {width:100%}
+  .rule-controls {grid-template-columns:1fr 1.25fr}
+  .library table {min-width:470px}
+  .trace dl {grid-template-columns:92px minmax(0,1fr)}
+  .actions {margin-top:14px;padding:12px 0}
+  .actions button {padding:9px 11px}
+}
+@media (max-width:430px) {
+  #model-form .fields,#param-grid.fields {grid-template-columns:1fr}
+}

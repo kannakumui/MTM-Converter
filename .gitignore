@@ -1,0 +1,9 @@
+.venv/
+.runtime/
+.env
+.env.*
+__pycache__/
+*.pyc
+.ruff_cache/
+wheelhouse/
+*.gguf

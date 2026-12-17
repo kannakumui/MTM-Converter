@@ -1,0 +1,172 @@
+import { $, state, icon, escape as h, pairs, families, lineStatus, copy } from './common.js';
+
+export const inputs = () => state.rows.map(r => copy(r.input));
+const stamp = row => [row.station, row.timestamp, row.hand].filter(Boolean).join(' · ');
+const quantity = (row, key, title, index) => {
+  const value = row.input[key];
+  const num = row[key] == null ? '—' : String(Number(row[key].toFixed(6)));
+  return `<input data-col="${key}" type="number" step="any" min="0" inputmode="decimal" aria-label="第 ${index+1} 行${title}" title="${title}${value == null && row[key]!=null ? '（默认值）':''}" value="${h(value)}" placeholder="${h(num)}">`;
+};
+function tableRow(row, index) {
+  const notes = pairs(row.parameters) || row.reviewReason || (row.actionFamily === 'PROC' ? '过程单列' : '—');
+  const source = row.sourceText || row.input.sourceText || '手动添加';
+  const seq = row.stepId || String(index + 1);
+  return `<tr data-index="${index}" aria-selected="${index === state.selected}">
+    <td><button class="sequence" aria-label="第 ${index+1} 行判定依据" title="${h(stamp(row))}">${h(seq)}</button></td>
+    <td><div class="clamp" title="${h(source)}">${h(source)}</div></td>
+    <td><textarea rows="2" data-col="standardDescription" aria-label="第 ${index+1} 行标准动作描述" title="编辑标准描述后按 Enter 保存" spellcheck="false">${h(row.standardDescription)}</textarea></td>
+    <td><select data-col="actionFamily" aria-label="第 ${index+1} 行类别" title="${h(state.config.rules.句型[row.actionFamily]?.名称)}">${families(row.actionFamily)}</select></td>
+    <td><button class="code" title="查看判定依据" aria-label="第 ${index+1} 行代码 ${h(row.code || '未确定')}">${h(row.code || '—')}</button></td>
+    <td>${quantity(row,'quantity','数量',index)}</td><td>${quantity(row,'frequency','频率',index)}</td>
+    <td>${lineStatus(row)}</td>
+    <td><button class="param-link" data-edit aria-label="编辑第 ${index+1} 行参数"><span class="clamp" title="${h(notes)}">${h(notes)}</span>${icon('edit')}</button></td>
+  </tr>`;
+}
+function ruleText(row) {
+  const rules=state.config.rules;
+  const lines=[];
+  for(const id of row.ruleIds) {
+    const exception=rules.拆分与例外.find(rule => id===rule.id);
+    const condition=rules.编码.条件表.find(rule => id==='P1:'+rule.基础码);
+    if (exception) lines.push(id+'　'+exception.处理);
+    if (condition) lines.push(id+'　'+pairs(condition.条件)+(condition.需距离后缀?'，选用距离档 '+(row.parameters.距离档 ?? '待核实'):''));
+  }
+  return lines;
+}
+
+function traceHtml({events=[],vocabulary=[],relation=''}={}) {
+  if(!events.length && !vocabulary.length && !relation) return '';
+  const links = events.map(event=>{
+    const range=event.start!=null && event.end!=null ? ' ['+event.start+', '+event.end+')' : '';
+    const id=[event.id,event.segmentId].filter(Boolean).join(' · ')+range;
+    const ref=event.refersTo?' → '+event.refersTo:'';
+    return '<p><b>'+h(id+ref)+'</b><br>'+h(event.quote)+'</p>';
+  }).join('');
+  const words = vocabulary.map(v=>[v.id,v.word].join(' ')).join('、');
+  return '<details open><summary>证据与关联</summary>'+
+    (relation?'<p>'+h(relation)+'</p>':'')+links+
+    (words?'<p><b>命中词条</b>　'+h(words)+'</p>':'')+'</details>';
+}
+
+export function detail() {
+  const r = state.rows[state.selected];
+  $('detail').hidden=!r;
+  $('split').disabled=$('delete').disabled=!r;
+  $('merge').disabled=state.rows.length<2;
+  if (!r) { $('detail').replaceChildren(); return; }
+  const ids = r.ruleIds.join('  /  ');
+  const evidence = ruleText(r);
+  const family = state.config.rules.句型[r.actionFamily];
+  const question = r.reviewReason || r.input.issue;
+  const assumptions = r.assumptions.join('、');
+  const s = r.input;
+  const sourceIds = s.segmentIds || [];
+  const sourceRefs = state.segments.filter(segment => sourceIds.includes(segment.id));
+  const fields = [
+    ['原始描述',r.sourceText],['标准动作',r.standardDescription],['工站 / 手别', stamp(r)],['步骤组',r.groupId],
+    ['并行动作',s.parallelGroup],['候选代码',r.candidates.join('、')],['当前参数',pairs(r.parameters)],
+    ['假设',assumptions],['核对项',question],['选码依据',ids],['规则版本',r.ruleVersion]
+  ];
+  const showDefaults = assumptions && r.status==='待确认-假设';
+  const shortText = showDefaults ? assumptions : (question || family?.进入条件 || r.sourceText);
+  $('detail').innerHTML=`<div class="detail-head">
+    <h3>${icon('audit')}判定依据</h3>
+    <span class="step">第 ${h(r.stepId || state.selected+1)} 步</span>
+    <div class="spacer"></div>
+    <button id="full-trace" class="link">详细依据${icon('right')}</button>
+    <button id="edit" class="link">${icon('edit')}编辑参数</button>
+  </div>
+  <div class="detail-body">
+    <div class="verdict"><strong>${h(r.code || '—')}</strong>
+      <div><b>${h(family?.名称 || '类别待判定')}</b><small>${h(ids || '待核对')}</small></div>
+    </div>
+    <div class="detail-note"><b>${showDefaults ? '采用的默认值' : r.actionFamily==='PROC' ? '过程说明' : question ? '核对原因' : '判定条件'}</b>
+      <div title="${h(shortText)}" class="clamp">${h(shortText)}</div>
+    </div>
+  </div>`;
+  $('full-trace').onclick = () => {
+    const html = `<div class="trace">
+      ${lineStatus(r)}
+      <dl>${fields.filter(([,value])=>value).map(([label,value])=>`<dt>${label}</dt><dd>${h(value)}</dd>`).join('')}</dl>
+      ${traceHtml(r.trace || {})}
+      ${evidence.length ? '<h3>规则明细</h3>'+evidence.map(rule=>`<p>${h(rule)}</p>`).join('') : ''}
+      ${sourceRefs.length ? '<h3>原始片段</h3>'+sourceRefs.map(seg=>`<p><b>${h([seg.id,seg.station,seg.stepId,seg.timestamp,seg.hand].filter(Boolean).join(' · '))}</b><br>${h(seg.text)}</p>`).join(''):''}
+    </div>`;
+    callbacks.openTrace(html);
+  };
+  $('edit').onclick=()=>callbacks.edit(state.selected);
+}
+let callbacks;
+export function renderRows() {
+  const {rows}=state;
+  state.selected = Math.max(0,Math.min(state.selected,rows.length-1));
+  $('row-count').textContent=rows.length+' 条';
+  $('result-rows').innerHTML=rows.map(tableRow).join('');
+  $('empty').hidden=!!rows.length;
+  $('empty').querySelector('strong').textContent='输入动作并开始转换，或插入一条动作';
+  $('export').disabled=$('recode').disabled=!rows.length;
+  detail();
+}
+
+export function selectRow(index) {
+  if (index === state.selected || !state.rows[index]) return;
+  $('result-rows').querySelector('tr[aria-selected=true]')?.setAttribute('aria-selected','false');
+  state.selected=index;
+  $('result-rows').children[index].setAttribute('aria-selected','true');
+  detail();
+}
+
+export function setCategory(action, value) {
+  if (action.actionFamily===value) return;
+  action.actionFamily=value;
+  const keep = {A:['重量档','重量kg','难搬','抓取','放置','距离档','距离cm'],P:['放置','距离档','距离cm'],H:['放置','距离档','距离cm'],B:['距离档','距离cm'],Z:['距离档','距离cm']};
+  action.parameters=Object.fromEntries(Object.entries(action.parameters??{}).filter(([k])=>keep[value]?.includes(k)));
+  action.ruleHints=[];
+}
+
+export function wireResults(actions) {
+  callbacks=actions;
+  const table=$('result-rows');
+  table.addEventListener('focusin',event=>{selectRow(Number(event.target.closest('tr').dataset.index));});
+  table.addEventListener('click',event=>{
+    const tr=event.target.closest('tr');
+    if(!tr) return;
+    const index=Number(tr.dataset.index);
+    selectRow(index);
+    if(event.target.closest('[data-edit]')) actions.edit(index);
+    if(event.target.closest('.code,.sequence')) $('full-trace').click();
+  });
+  table.addEventListener('keydown',event=>{
+    if(event.isComposing || !event.target.dataset.col) return;
+    if(event.key==='Escape'){
+      event.target.value=event.target.defaultValue ?? event.target.value;
+      event.target.blur();
+    }
+    if(event.key==='Enter' && !event.shiftKey && event.target.tagName!=='SELECT'){
+      event.preventDefault();
+      event.target.blur();
+    }
+  });
+  table.addEventListener('change',event=>{
+    const field=event.target;
+    const key=field.dataset.col;
+    if(!key) return;
+    const index=Number(field.closest('tr').dataset.index);
+    const list=inputs(), action=list[index];
+    if(key==='actionFamily'){
+      if (!action.standardDescription) action.standardDescription=state.rows[index].standardDescription;
+      setCategory(action,field.value);
+    } else if (key==='standardDescription'){
+      if(!field.value.trim()){field.value=field.defaultValue; return;}
+      action.standardDescription=field.value.trim();
+      action.reparse=true;
+    } else {
+      if(field.value!=='' && (!field.checkValidity() || field.valueAsNumber<=0)){
+        field.value=field.defaultValue; actions.error('数量和频率应大于零。'); return;
+      }
+      action[key]=field.value===''?null:field.valueAsNumber;
+    }
+    actions.recode(list,index);
+  });
+}
+

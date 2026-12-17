@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MTM Converter · MTM-UAS 动作转换</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/workspace.css">
+  <link rel="stylesheet" href="/static/panels.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="spectrum" aria-hidden="true"></div>
+  <header class="mast">
+    <div class="brand">
+      <img src="/static/mark.svg" width="38" height="38" alt="">
+      <h1>MTM Converter</h1><span class="version">V1.0</span>
+    </div>
+    <nav aria-label="工作区工具">
+      <button data-action="import" data-icon="import">导入</button>
+      <button data-action="convert" data-icon="convert" id="nav-convert">转换</button>
+      <div class="menu-host">
+        <button id="export" data-icon="export" aria-controls="export-list" aria-expanded="false">导出<span data-icon="down"></span></button>
+        <div class="popover" id="export-list" hidden>
+          <button data-export="json" data-icon="json">导出 JSON</button>
+          <button data-export="csv" data-icon="table">导出 CSV</button>
+        </div>
+      </div>
+      <button data-action="settings" data-icon="settings">设置</button>
+    </nav>
+  </header>
+  <div id="notice" role="alert" hidden>
+    <span id="notice-content"></span><button id="notice-close" aria-label="关闭提示" data-icon="close"></button>
+  </div>
+  <main id="workspace" aria-busy="true">
+    <section class="source pane" aria-labelledby="input-heading">
+      <header class="pane-top">
+        <h2 id="input-heading" data-icon="text">动作输入</h2>
+        <button id="example" data-icon="example" class="link">载入示例</button>
+      </header>
+      <div class="source-body">
+        <div class="source-line">
+          <label class="field" for="station">工站名称
+            <input id="station" maxlength="128" placeholder="例如 ST01" autocomplete="off">
+          </label>
+          <label class="field" for="format">输入格式
+            <select id="format"><option value="text">自然语言</option><option value="json">JSON</option></select>
+          </label>
+        </div>
+        <div class="input-block">
+          <div class="input-meta">
+            <label for="source">原始动作描述</label>
+            <span id="demo-label" hidden>示例</span>
+            <button id="clear" data-icon="clear" class="muted-btn">清空</button>
+          </div>
+          <div class="text-wrap">
+            <textarea id="source" aria-describedby="source-count" placeholder="输入或粘贴动作描述，也可将 TXT 或 JSON 文件拖到这里。" spellcheck="false"></textarea>
+            <div class="text-foot">
+              <button class="link" data-action="import" data-icon="attach">导入文件</button>
+              <span id="source-count"></span>
+            </div>
+          </div>
+        </div>
+        <div class="mode-block">
+          <div class="modes" role="group" aria-label="转换模式">
+            <button id="local" data-icon="local" aria-pressed="true">本地解析</button>
+            <button id="ai" data-icon="ai" aria-pressed="false">AI 解析</button>
+          </div>
+          <button id="model-status" data-icon="dot" class="muted-btn">读取模型状态…</button>
+        </div>
+        <button class="primary" id="run" data-action="convert" data-icon="convert" title="开始转换（Ctrl + Enter）">开始转换</button>
+      </div>
+    </section>
+    <section class="results pane" aria-labelledby="result-heading">
+      <header class="pane-top">
+        <h2 id="result-heading" data-icon="table">转换结果<span id="row-count"></span></h2>
+        <div class="tools">
+          <button id="insert" data-icon="plus">插入</button>
+          <button id="split" data-icon="split">拆分</button>
+          <button id="merge" data-icon="merge">合并</button>
+          <button id="delete" data-icon="delete">删除</button>
+          <button id="recode" data-icon="refresh">重新编码</button>
+        </div>
+      </header>
+      <div id="outdated" class="alert-line" hidden></div>
+      <div id="table-wrap" tabindex="0" aria-label="可编辑动作明细">
+        <table class="grid">
+          <colgroup>
+            <col class="seq-col"><col class="source-col"><col class="phrase-col"><col class="cat-col">
+            <col class="code-col"><col class="number-col"><col class="number-col"><col class="status-col"><col class="param-col">
+          </colgroup>
+          <thead><tr>
+            <th scope="col">序号</th><th scope="col">原始动作描述</th><th scope="col">MTM 标准动作描述</th>
+            <th scope="col">类别</th><th scope="col">代码</th><th scope="col">数量</th>
+            <th scope="col">频率</th><th scope="col">状态</th><th scope="col">参数标注</th>
+          </tr></thead>
+          <tbody id="result-rows"></tbody>
+        </table>
+        <div class="empty" id="empty" role="status">
+          <span data-icon="table"></span><strong>正在载入规则库…</strong>
+        </div>
+      </div>
+      <section id="detail" aria-label="所选动作的判定依据" hidden></section>
+    </section>
+  </main>
+  <footer class="status-line">
+    <button class="muted-btn" id="rules-status" data-icon="book">规则库</button>
+    <span id="engine"></span>
+    <span id="save-status" role="status"></span>
+  </footer>
+  <input hidden type="file" id="file" accept=".txt,.json,text/plain,application/json">
+  <input hidden type="file" id="rules-file" accept=".json,application/json">
+  <dialog id="panel" aria-labelledby="dialog-title">
+    <header><h2 id="dialog-title"></h2><button id="close-dialog" data-icon="close" aria-label="关闭"></button></header>
+    <div id="dialog-error" role="alert" hidden></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请启用浏览器 JavaScript 以打开工作区。</noscript>
+</body>
+</html>
