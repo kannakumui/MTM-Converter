@@ -1,0 +1,120 @@
+/* Keep the existing modal, corpus and learning controls in the workbench palette. */
+:is(#panel,#sos-center,#lc-confirm) {
+  color:var(--ink);font-size:1rem;
+  border:1px solid var(--line);border-radius:6px;
+  box-shadow:0 14px 50px #14263830;
+}
+:is(#panel,#sos-center,#lc-confirm)::backdrop {background:rgb(15 35 56 / 40%)}
+:is(#panel,#sos-center,#lc-confirm) h2 {font-size:1.25rem;line-height:1.4}
+:is(#panel,#sos-center,#lc-confirm,#learning-center) :where(button,.link,input,select,textarea) {border-radius:6px}
+:is(#panel,#sos-center,#lc-confirm) button {font-size:.875rem;min-height:36px}
+:is(#panel,#sos-center,#lc-confirm) button.primary {font-size:1rem;min-height:40px}
+#panel :is(.field,.hint,.setting-line b,.test-line,.review-message),
+#sos-center :is(.sos-muted,.sos-doc,.sos-message,details[open],table) {font-size:.875rem}
+#panel .field :is(input,select,textarea) {font-size:1rem}
+#panel :is(.actions,.tabs) {background:#fff}
+#panel .actions {flex-wrap:wrap}
+#panel .actions button:not(.primary) {border-color:#b6c6d6}
+#panel .actions button:not(.primary):enabled:hover {border-color:var(--blue)}
+#dialog-error {border-left:3px solid #b3382e;font-size:.9375rem}
+#panel #dialog-content {scroll-padding-bottom:80px}
+
+/* The tab rail remains visible while editing a long configuration. */
+#panel.settings #dialog-content {scroll-padding-top:64px}
+#panel.settings .tabs {flex-wrap:wrap}
+#panel.settings .tabs button {
+  font-size:.9375rem;color:var(--muted);border-radius:0;
+  padding:13px clamp(8px,1vw,15px);flex:none;
+}
+#panel.settings .tabs button[aria-pressed=true] {color:var(--blue);border-bottom:3px solid var(--blue);padding-bottom:12px}
+#panel.settings .tabs button:focus-visible {outline-offset:-3px}
+#panel.settings .tabs .download {font-size:.875rem}
+#panel .embedded-settings,#panel .profiles h3 {font-size:1rem}
+#panel .library {border-radius:6px}
+#panel .library table {font-size:.875rem}
+#settings-note,#jobs-note {color:var(--strong);font-size:.875rem;line-height:1.5}
+#settings-note:not(:empty),#jobs-note:not(:empty) {padding:9px 12px;background:var(--wash);border-radius:6px;margin-bottom:14px}
+#model-form .transfer-note {padding:10px 14px;background:#f3f7fb;border-left:3px solid var(--blue)}
+#model-form>.field,#model-form .test-line,#listed-models {margin-top:12px}
+#model-form .test-line span {flex:1 1 12rem}
+#model-form .test-line button {min-width:126px}
+#test-result[data-ok=true] {color:#006950}
+#test-result[data-ok=false] {color:#a12a23}
+#model-form .connection-options {margin-top:18px;border-top:1px solid var(--line)}
+#model-form summary,#panel .case-library summary {color:var(--strong);padding:12px 0;cursor:pointer;font-weight:600;margin:0}
+#model-form summary {font-size:.9375rem}
+#panel .case-library details {border-top:1px solid var(--soft)}
+#panel .case-library .hint {margin:0 0 14px}
+#panel .case-library [data-remove-case] {margin:5px 0 14px}
+
+/* A row has just two targets. The timestamp and run state stay visible. */
+#panel.history-view {width:min(760px,calc(100vw - 26px))}
+#panel.history-view #dialog-content {padding-bottom:14px;scroll-padding-bottom:14px}
+#jobs-note:not(:empty) {position:sticky;top:0;z-index:1}
+#jobs .jobs-empty {color:var(--muted);padding:30px 16px;text-align:center;border-top:1px solid var(--line)}
+#jobs .job {gap:12px;padding-block:5px;border-color:var(--soft)}
+#jobs .job span {grid-column:auto}
+#jobs [data-open] {
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:5px 14px;padding:11px 12px;color:var(--ink);font-weight:400;
+}
+#jobs [data-open] strong {font-size:1rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#jobs .job-sample {font-size:.9375rem;color:#334c65}
+#jobs .job-meta {display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;color:var(--muted)}
+#jobs .job-meta time {font-variant-numeric:tabular-nums;white-space:normal}
+#jobs .job-meta .job-warn {color:#754200;background:#fff4d8;padding:1px 6px;border-radius:4px}
+#jobs .job .job-open {grid-column:2;grid-row:1/4;font-weight:600;color:var(--blue)}
+#jobs [data-remove],#panel [data-remove-case] {color:#a12a23}
+#jobs[aria-busy=true] button {cursor:progress;opacity:.72}
+
+/* Standalone Learning Center scrolls inside the main area, not on the page. */
+#learning-center {
+  height:100%;font-size:1rem;overscroll-behavior:contain;
+  --lc-line:#a4b6c6;
+}
+#learning-center .lc-wrap {max-width:1200px;padding-top:var(--pad)}
+#learning-center .lc-head {gap:10px 16px;margin-bottom:16px}
+#learning-center .lc-tools {gap:6px}
+#learning-center .lc-sheet,#learning-center .lc-input {border-radius:6px}
+#learning-center .lc-steps {border-radius:6px 6px 0 0;border-color:var(--line);background:#f6f9fc}
+#learning-center .lc-steps [aria-current] {color:var(--blue)}
+#learning-center :is(.lc-stats dt,.lc-pairs dt,.lc-input-info span,.lc-cols h4,.lc-unit .lc-muted,.lc-tag),
+#learning-center #lc-config-label {font-size:.875rem}
+#learning-center :is(button.primary,select,textarea),
+#learning-center input:not([type=checkbox]) {font-size:1rem}
+#learning-center .lc-list-row {border-color:var(--line)}
+#learning-center .lc-delete {background:#fff;border-color:#d99b95}
+#learning-center .lc-code {font-variant-numeric:tabular-nums;font-weight:650}
+#learning-center .lc-more {border-radius:6px;background:#f4f7fa}
+#learning-center .lc-input-info {background:#f8fafc;border-radius:0 0 6px 6px}
+#learning-center #lc-text {border-radius:6px 6px 0 0}
+
+@media (hover:hover) {
+  #jobs [data-open]:hover,#panel.settings .tabs button:hover {background:var(--wash);color:var(--strong)}
+  #jobs [data-remove]:hover,#panel [data-remove-case]:hover,#learning-center .lc-delete:enabled:hover {background:#fff0ed;color:#8f1c13}
+  #panel .case-library summary:hover,#model-form summary:hover {color:var(--blue)}
+}
+:is(#panel,#sos-center,#lc-confirm,#learning-center) button:enabled:active {filter:brightness(.93);box-shadow:inset 0 0 0 1px #16345421}
+:is(#panel,#sos-center,#lc-confirm,#learning-center) button:disabled {cursor:not-allowed;color:#637586;background:#edf1f5;border-color:transparent}
+:is(#panel,#sos-center,#lc-confirm,#learning-center) :is(button,summary,.link):focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference) {
+  :is(#panel,#lc-confirm,#sos-center)[open] {animation:secondary-enter .18s ease-out}
+  :is(#panel,#lc-confirm,#sos-center,#learning-center) :is(button,.link) {
+    transition:background-color .13s ease,color .13s ease,border-color .13s ease;
+  }
+  @keyframes secondary-enter {from {transform:translateY(5px);opacity:0}}
+}
+@media (max-width:690px) {
+  #panel.settings .tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 6px}
+  #panel.settings .tabs button,#panel.settings .tabs .download {padding:10px 3px;margin:0;font-size:.875rem;white-space:normal}
+  #panel.settings .tabs button[aria-pressed=true] {padding-bottom:9px}
+  #panel.settings #dialog-content {scroll-padding-top:12px}
+  #panel.settings .tabs .download .icon {display:none}
+  #panel #model-form .fields,#panel #defaults-form>.fields {grid-template-columns:1fr}
+  #jobs .job {gap:6px}
+  #jobs [data-open] {padding:10px 4px;gap:5px 8px}
+  #jobs .job-meta {gap:4px 9px}
+  #jobs .job .job-open {grid-row:1}
+  #jobs .job :is(.job-sample,.job-meta) {grid-column:1/-1}
+  #jobs [data-remove] {flex-direction:column;gap:4px;padding-inline:6px}
+}

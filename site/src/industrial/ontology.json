@@ -1,0 +1,775 @@
+{
+  "acquire": {
+    "id": "acquire",
+    "name": "取得控制",
+    "synonyms": [
+      "拿取",
+      "抓取",
+      "取出",
+      "拾取"
+    ],
+    "objects": [
+      "零件",
+      "容器",
+      "工件"
+    ],
+    "purpose": "使对象受手控制",
+    "roles": [
+      "hand",
+      "object",
+      "sourceLocation"
+    ],
+    "preconditions": [
+      "存在取得动作",
+      "不把已持有等同取物"
+    ],
+    "effects": [
+      "获得控制",
+      "开始连续移送"
+    ],
+    "combine": [
+      "move",
+      "orient",
+      "place",
+      "hold"
+    ],
+    "separate": [
+      "inspect",
+      "process",
+      "body"
+    ],
+    "families": [
+      "A"
+    ],
+    "rules": [
+      "A01",
+      "A02",
+      "A03",
+      "L02"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "move": {
+    "id": "move",
+    "name": "移动物体",
+    "synonyms": [
+      "移送",
+      "转移",
+      "搬运"
+    ],
+    "objects": [
+      "物料",
+      "容器",
+      "工件"
+    ],
+    "purpose": "改变已知空间位置",
+    "roles": [
+      "hand",
+      "object",
+      "sourceLocation",
+      "targetLocation"
+    ],
+    "preconditions": [
+      "确认受控对象",
+      "目标可能暂缺"
+    ],
+    "effects": [
+      "位置可能变化",
+      "未自动释放"
+    ],
+    "combine": [
+      "acquire",
+      "hold",
+      "orient",
+      "place"
+    ],
+    "separate": [
+      "inspect",
+      "body",
+      "process"
+    ],
+    "families": [
+      "P",
+      "A"
+    ],
+    "rules": [
+      "A01",
+      "P01",
+      "D01"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "place": {
+    "id": "place",
+    "name": "放置或定位",
+    "synonyms": [
+      "放到",
+      "放置",
+      "放入",
+      "置入"
+    ],
+    "objects": [
+      "零件",
+      "工装",
+      "容器"
+    ],
+    "purpose": "达到目标位置",
+    "roles": [
+      "hand",
+      "object",
+      "targetLocation",
+      "precision"
+    ],
+    "preconditions": [
+      "已在手中或承接取物",
+      "确认是否为新目标"
+    ],
+    "effects": [
+      "到达目标",
+      "释放另核实"
+    ],
+    "combine": [
+      "acquire",
+      "move",
+      "orient",
+      "release"
+    ],
+    "separate": [
+      "inspect",
+      "process",
+      "body"
+    ],
+    "families": [
+      "P",
+      "A"
+    ],
+    "rules": [
+      "P01",
+      "A01",
+      "A03"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "assemble": {
+    "id": "assemble",
+    "name": "安装与装配",
+    "synonyms": [
+      "装入",
+      "安装",
+      "插接",
+      "锁紧"
+    ],
+    "objects": [
+      "工件",
+      "连接件",
+      "紧固件"
+    ],
+    "purpose": "使部件连接或进入装配位置",
+    "roles": [
+      "hand",
+      "object",
+      "targetLocation",
+      "precision",
+      "force",
+      "tool"
+    ],
+    "preconditions": [
+      "识别配合对象",
+      "独立执行须另核实"
+    ],
+    "effects": [
+      "连接或固定关系改变"
+    ],
+    "combine": [
+      "orient",
+      "move",
+      "place"
+    ],
+    "separate": [
+      "inspect",
+      "body",
+      "process"
+    ],
+    "families": [
+      "P",
+      "A",
+      "Z",
+      "H"
+    ],
+    "rules": [
+      "A01",
+      "P01",
+      "Z01",
+      "H01",
+      "L03"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "orient": {
+    "id": "orient",
+    "name": "调整方向或位置",
+    "synonyms": [
+      "翻转",
+      "对齐",
+      "扶正",
+      "调整"
+    ],
+    "objects": [
+      "工件",
+      "夹具"
+    ],
+    "purpose": "取得所需姿态或位置",
+    "roles": [
+      "object",
+      "direction",
+      "targetLocation",
+      "hand"
+    ],
+    "preconditions": [
+      "核实持续控制与独立操作目的"
+    ],
+    "effects": [
+      "姿态变化"
+    ],
+    "combine": [
+      "move",
+      "place",
+      "acquire",
+      "hold"
+    ],
+    "separate": [
+      "inspect",
+      "process",
+      "body"
+    ],
+    "families": [
+      "P",
+      "A",
+      "Z"
+    ],
+    "rules": [
+      "P01",
+      "A01",
+      "L03",
+      "Z01"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "control": {
+    "id": "control",
+    "name": "操作控制件",
+    "synonyms": [
+      "按下",
+      "启动",
+      "脚踏",
+      "拨动"
+    ],
+    "objects": [
+      "按钮",
+      "手柄",
+      "踏板",
+      "开关"
+    ],
+    "purpose": "操作设备的控制件",
+    "roles": [
+      "actor",
+      "hand",
+      "object",
+      "repetition"
+    ],
+    "preconditions": [
+      "须有控制件和实际操作证据",
+      "操作工件本身不满足条件"
+    ],
+    "effects": [
+      "控制件状态改变"
+    ],
+    "combine": [
+      "repeat"
+    ],
+    "separate": [
+      "place",
+      "acquire",
+      "process"
+    ],
+    "families": [
+      "B",
+      "Z"
+    ],
+    "rules": [
+      "B01",
+      "Z01"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "tool": {
+    "id": "tool",
+    "name": "使用辅助工具",
+    "synonyms": [
+      "扫码",
+      "拧紧",
+      "吹扫",
+      "涂油"
+    ],
+    "objects": [
+      "扳手",
+      "扫码枪",
+      "电动工具"
+    ],
+    "purpose": "借助工具作用于工件",
+    "roles": [
+      "hand",
+      "tool",
+      "object",
+      "purpose"
+    ],
+    "preconditions": [
+      "判明工具及用途",
+      "完整周期须核实取用和归还"
+    ],
+    "effects": [
+      "工具位置或工作对象发生变化"
+    ],
+    "combine": [
+      "acquire",
+      "move",
+      "place",
+      "release"
+    ],
+    "separate": [
+      "inspect",
+      "process",
+      "body"
+    ],
+    "families": [
+      "H",
+      "A",
+      "P",
+      "Z"
+    ],
+    "rules": [
+      "H01",
+      "L01",
+      "L03",
+      "Z01",
+      "Z02"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "inspect": {
+    "id": "inspect",
+    "name": "检查与测量",
+    "synonyms": [
+      "检查",
+      "测量",
+      "辨认",
+      "目检"
+    ],
+    "objects": [
+      "表面",
+      "标志",
+      "测点"
+    ],
+    "purpose": "独立判别条件或测量",
+    "roles": [
+      "actor",
+      "object",
+      "tool",
+      "purpose"
+    ],
+    "preconditions": [
+      "确认独立判别依据",
+      "随动作目视引导不另计"
+    ],
+    "effects": [
+      "独立判断可能中断前一目标"
+    ],
+    "combine": [
+      "tool"
+    ],
+    "separate": [
+      "move",
+      "acquire",
+      "place"
+    ],
+    "families": [
+      "VA",
+      "H",
+      "Z"
+    ],
+    "rules": [
+      "V01",
+      "L03",
+      "H01",
+      "Z01"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "body": {
+    "id": "body",
+    "name": "身体动作",
+    "synonyms": [
+      "弯腰",
+      "起身",
+      "行走",
+      "转身"
+    ],
+    "objects": [
+      "身体",
+      "工位"
+    ],
+    "purpose": "改变身体姿态或位置",
+    "roles": [
+      "actor",
+      "targetLocation",
+      "direction",
+      "quantity"
+    ],
+    "preconditions": [
+      "须有独立身体动作",
+      "不把手臂伸展当行走"
+    ],
+    "effects": [
+      "姿态或身体位置改变"
+    ],
+    "combine": [
+      "body"
+    ],
+    "separate": [
+      "move",
+      "acquire",
+      "place"
+    ],
+    "families": [
+      "K"
+    ],
+    "rules": [
+      "K01",
+      "K02",
+      "D01"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "repeat": {
+    "id": "repeat",
+    "name": "重复与周期",
+    "synonyms": [
+      "再次",
+      "重复",
+      "连续",
+      "循环"
+    ],
+    "objects": [
+      "操作周期",
+      "步骤"
+    ],
+    "purpose": "标记执行次数或周期关系",
+    "roles": [
+      "repetition",
+      "quantity",
+      "precedingActionIds"
+    ],
+    "preconditions": [
+      "识别重复范围",
+      "首次启动须单独核实"
+    ],
+    "effects": [
+      "标记循环",
+      "不新增虚构操作"
+    ],
+    "combine": [
+      "control",
+      "force",
+      "tool"
+    ],
+    "separate": [
+      "process"
+    ],
+    "families": [
+      "Z",
+      "B"
+    ],
+    "rules": [
+      "N02",
+      "B01",
+      "Z01",
+      "L04"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "process": {
+    "id": "process",
+    "name": "等待或自动过程",
+    "synonyms": [
+      "等待",
+      "自动运行",
+      "冷却"
+    ],
+    "objects": [
+      "设备",
+      "加工程序"
+    ],
+    "purpose": "标记设备或等待时段",
+    "roles": [
+      "actor",
+      "object",
+      "condition"
+    ],
+    "preconditions": [
+      "未描述独立人工操作"
+    ],
+    "effects": [
+      "中断连续动作",
+      "不产生人员动作时间"
+    ],
+    "combine": [],
+    "separate": [
+      "acquire",
+      "place",
+      "tool"
+    ],
+    "families": [
+      "PROC"
+    ],
+    "rules": [
+      "L05",
+      "N01"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "force": {
+    "id": "force",
+    "name": "施加力或独立执行",
+    "synonyms": [
+      "按压",
+      "压紧",
+      "压入",
+      "拉拔"
+    ],
+    "objects": [
+      "部件",
+      "连接件",
+      "控制件"
+    ],
+    "purpose": "施加力或独立作用",
+    "roles": [
+      "object",
+      "force",
+      "direction",
+      "targetLocation"
+    ],
+    "preconditions": [
+      "区分设备控制件与工件",
+      "确认是否独立于定位"
+    ],
+    "effects": [
+      "受力或固定变化"
+    ],
+    "combine": [
+      "assemble",
+      "orient",
+      "place",
+      "repeat"
+    ],
+    "separate": [
+      "inspect",
+      "process",
+      "body"
+    ],
+    "families": [
+      "Z",
+      "P",
+      "B"
+    ],
+    "rules": [
+      "Z01",
+      "P01",
+      "B01",
+      "L03"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "hold": {
+    "id": "hold",
+    "name": "保持控制",
+    "synonyms": [
+      "握住",
+      "扶住",
+      "手持"
+    ],
+    "objects": [
+      "工件",
+      "包装",
+      "工具"
+    ],
+    "purpose": "维持已有控制",
+    "roles": [
+      "hand",
+      "object"
+    ],
+    "preconditions": [
+      "核实是否刚取得控制",
+      "不重复计时"
+    ],
+    "effects": [
+      "持续持有"
+    ],
+    "combine": [
+      "move",
+      "orient",
+      "transfer",
+      "place"
+    ],
+    "separate": [
+      "process"
+    ],
+    "families": [
+      "A",
+      "P"
+    ],
+    "rules": [
+      "A01",
+      "P01",
+      "L02"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "transfer": {
+    "id": "transfer",
+    "name": "手间交接",
+    "synonyms": [
+      "递给",
+      "接过",
+      "换手"
+    ],
+    "objects": [
+      "物料",
+      "工具"
+    ],
+    "purpose": "将控制权转移到另一只手",
+    "roles": [
+      "hand",
+      "object",
+      "actor"
+    ],
+    "preconditions": [
+      "确认交接双方",
+      "不重复认定取得动作"
+    ],
+    "effects": [
+      "控制方变化"
+    ],
+    "combine": [
+      "hold",
+      "move"
+    ],
+    "separate": [
+      "inspect",
+      "process"
+    ],
+    "families": [
+      "A",
+      "P"
+    ],
+    "rules": [
+      "A03",
+      "P01",
+      "N02"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "release": {
+    "id": "release",
+    "name": "松手或解除固定",
+    "synonyms": [
+      "松手",
+      "松开",
+      "释放"
+    ],
+    "objects": [
+      "工件",
+      "夹具"
+    ],
+    "purpose": "结束控制或解除约束",
+    "roles": [
+      "hand",
+      "object"
+    ],
+    "preconditions": [
+      "区分松手与操纵机构",
+      "不由到达目标推断松手"
+    ],
+    "effects": [
+      "控制终止或固定解除"
+    ],
+    "combine": [
+      "acquire",
+      "place"
+    ],
+    "separate": [
+      "inspect",
+      "process"
+    ],
+    "families": [
+      "P",
+      "A",
+      "Z",
+      "B"
+    ],
+    "rules": [
+      "A01",
+      "P01",
+      "L03",
+      "B01"
+    ],
+    "rulesVersion": "1.0-RC1"
+  },
+  "deform": {
+    "id": "deform",
+    "name": "改变物体形态",
+    "synonyms": [
+      "折叠",
+      "压平",
+      "撕开"
+    ],
+    "objects": [
+      "袋口",
+      "包装",
+      "薄膜"
+    ],
+    "purpose": "改变外形或分离材料",
+    "roles": [
+      "hand",
+      "object",
+      "tool",
+      "direction"
+    ],
+    "preconditions": [
+      "核实操作方式和次数"
+    ],
+    "effects": [
+      "外形或材料完整性变化"
+    ],
+    "combine": [
+      "force",
+      "tool",
+      "repeat"
+    ],
+    "separate": [
+      "inspect",
+      "process"
+    ],
+    "families": [
+      "Z",
+      "H",
+      "P"
+    ],
+    "rules": [
+      "L02",
+      "Z01",
+      "H01",
+      "P01"
+    ],
+    "rulesVersion": "1.0-RC1"
+  }
+}

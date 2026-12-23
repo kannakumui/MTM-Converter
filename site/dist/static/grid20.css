@@ -1,0 +1,42 @@
+/* Preserve the seven columns while making both count fields directly editable. */
+#table-wrap .grid {min-width:68rem}
+#table-wrap .number-col {width:8.375rem}
+#table-wrap .code-col {width:7rem}
+#table-wrap .param-col {width:clamp(19rem,30%,30rem)}
+#table-wrap .state-col {width:7.625rem}
+#table-wrap .quantity {gap:4px; color:var(--muted); font-size:.8125rem}
+#table-wrap .quantity input {width:0; min-width:0; flex:1; color:var(--ink); padding-inline:2px}
+#table-wrap .quantity small {font-size:.75rem}
+#table-wrap .code-select {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  position:relative; padding:3px 7px; color:var(--blue); background:#fff;
+  border:1px solid var(--line); border-radius:4px; cursor:pointer;
+}
+#table-wrap .code-select .icon {width:14px; height:14px}
+#table-wrap .grid .code-select select {
+  position:absolute; inset:0; margin:0; opacity:0; width:100%; height:100%;
+  min-height:0; color:var(--ink); cursor:pointer;
+}
+#table-wrap .grid .factor select {cursor:pointer}
+#table-wrap .grid .factor {background:#f7f9fb}
+#table-wrap .grid .factor.check-value,
+#table-wrap .grid input.check-value {background:#fffaf0; color:#785000; border-color:#e8d9ac}
+#table-wrap .grid .row-state[data-tone="matched"] {background:#f1f5f8; color:#324f67}
+#table-wrap .grid .row-state[data-tone="history"] {background:#e8f4fd; color:#005b99}
+#table-wrap .grid .row-state[data-tone="manual"] {background:#eef3fb; color:#284e7c}
+#table-controls:enabled .code-select:hover {border-color:var(--blue)}
+#table-controls:enabled .code-select:focus-within {outline:2px solid var(--blue); outline-offset:1px}
+#row-menu .shift-row {display:flex}
+#row-menu .shift-row button {flex:1}
+#row-menu #move-earlier svg {transform:rotate(90deg)}
+#row-menu #move-later svg {transform:rotate(90deg)}
+#action-form details {margin:12px 0; color:var(--muted)}
+#action-form summary {cursor:pointer; font-size:.875rem; color:var(--blue)}
+@media (pointer:coarse) {
+  #table-wrap .code-select {min-height:36px}
+}
+@media (forced-colors:active) {
+  #table-wrap .code-select {border-color:ButtonText}
+  #table-controls:enabled .code-select:focus-within {outline-color:Highlight}
+}
+

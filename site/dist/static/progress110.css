@@ -1,0 +1,62 @@
+/* Keep controls outside the popover, independent of the table scroll area. */
+#conversion-progress {
+  flex:none;position:relative;
+  display:flex;align-items:center;flex-wrap:wrap;gap:3px 14px;
+  min-width:0;padding:8px var(--pad);
+  color:var(--muted);font-size:.875rem;line-height:1.45;background:#f3f8fd;
+  border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums
+}
+#conversion-progress[hidden],#conversion-progress :is(#progress-detail,#progress-meta):empty {display:none}
+#conversion-progress #progress-stage {color:var(--strong);font-weight:600;font-size:.9375rem}
+#conversion-progress #progress-clock {margin-inline-start:auto;white-space:nowrap}
+#conversion-progress #progress-cancel {min-height:32px;padding:4px 12px;color:var(--strong);border-color:#8ea9c1;background:white}
+#conversion-progress #progress-cancel:disabled {color:var(--muted);background:#edf2f6;border-color:var(--line)}
+#conversion-progress #progress-cancel:focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+#conversion-progress #progress-track {
+  position:absolute;inset: auto 0 -1px;
+  display:block;width:100%;height:3px;margin:0;
+  border:0;appearance:none;accent-color:var(--blue);background:#d7e6f2
+}
+#conversion-progress #progress-track::-webkit-progress-bar {background:#d7e6f2}
+#conversion-progress #progress-track::-webkit-progress-value {background:var(--blue)}
+#conversion-progress #progress-track::-moz-progress-bar {background:var(--blue)}
+/* Unknown duration: static hatch, not a perpetual animation during inference. */
+#conversion-progress #progress-track:indeterminate {
+  background:repeating-linear-gradient(125deg,#96bedf 0 5px,#d7e6f2 5px 10px)
+}
+#conversion-progress #progress-track:indeterminate::-webkit-progress-bar {background:transparent}
+#conversion-progress #progress-track:indeterminate::-moz-progress-bar {background:transparent}
+#conversion-progress[data-state=cancelled] {background:#f6f8fa}
+#conversion-progress[data-state=cancelled] #progress-stage {color:var(--ink)}
+#conversion-progress[data-state=partial] {background:#fff8e7}
+#conversion-progress[data-state=partial] #progress-stage {color:#754500}
+#conversion-progress[data-state=failed] {background:#fff4f1}
+#conversion-progress[data-state=failed] #progress-stage {color:#a12119}
+#workspace .results #conversion-progress ~ #progress-error:not([hidden]) {
+  display:block;flex:none;overflow:auto;max-height:16vh;overflow-wrap:anywhere;
+  color:#941e16;background:#fff4f1;padding:6px var(--pad);font-size:.875rem
+}
+#progress-log {margin-inline-start:0}
+#progress-log>span {line-height:1.65}
+@media (hover:hover) {
+  #conversion-progress #progress-cancel:enabled:hover {background:var(--wash);border-color:var(--blue)}
+}
+#conversion-progress #progress-cancel:enabled:active {background:#d8ebfb}
+@media (prefers-reduced-motion:no-preference) {
+  #conversion-progress #progress-cancel {transition:background-color 130ms,border-color 130ms}
+}
+@media (max-width:760px) {
+  #conversion-progress {gap:4px 10px;padding-block:8px 10px}
+  #conversion-progress #progress-detail,#conversion-progress #progress-meta {order:2}
+  #conversion-progress #progress-cancel {min-height:36px;padding-inline:8px}
+}
+@media (max-width:540px) {
+  #conversion-progress {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  #conversion-progress #progress-cancel {grid-area:1/2/3/3;align-self:center}
+  #conversion-progress #progress-clock {grid-area:2/1;margin:0}
+  #conversion-progress:not([data-state=running]) #progress-clock {grid-area:1/2}
+  #conversion-progress #progress-detail,#conversion-progress #progress-meta {grid-column:1/-1}
+}
+@media (forced-colors:active) {
+  #conversion-progress #progress-track {appearance:auto;height:6px}
+}

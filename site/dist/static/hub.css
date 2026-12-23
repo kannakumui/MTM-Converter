@@ -1,0 +1,41 @@
+.modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.modes button{padding:6px 3px;gap:4px;font-size:.875rem}
+.hub-access,.hub-actions,.hub-tools,.hub-stats,.hub footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.hub-access .link{padding-inline:4px}
+.hub-access{gap:2px}
+.hub .hub-actions button,.hub footer button{border:1px solid var(--line);padding:6px 10px;font-size:.875rem}
+.hub-actions button.primary{border-color:var(--blue)}
+.knowledge{width:min(980px,calc(100vw - 26px))}
+.knowledge .tabs,.diagnostics .tabs{flex-wrap:wrap}
+.knowledge .tabs button{padding:12px 13px}
+.hub{font-size:.925rem;line-height:1.6;padding-bottom:12px}
+.hub-stats{padding:12px 15px;background:#eff6fa;border-left:3px solid #007bc0;gap:10px 24px}
+.hub-stats b{font-size:1.22rem;margin-right:4px;color:var(--strong)}
+.hub-stats small,.hub footer span{margin-right:auto;color:#456078}
+.hub-stats small{margin-left:auto;margin-right:0}
+.hub p,.hub small{color:#47617a;overflow-wrap:anywhere;margin:10px 0}
+.hub-tools{margin:16px 0 6px}
+.hub-tools input{flex:1 1 180px;min-width:0}
+.hub-tools select{width:auto;max-width:100%}
+.hub-row{padding:12px 5px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dbe5ec}
+.hub-row>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.hub-row p{font-size:.85rem;margin:2px 0}
+.hub-row small{display:block;margin:4px 0}
+.hub-row .hub-actions{max-width:46%;justify-content:flex-end}
+.hub-row:hover{background:#f8fbfd}
+.hub summary,.hub-evidence summary{color:var(--blue);cursor:pointer;font-size:.86rem;margin-top:4px}
+.hub pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:#f3f7fa;max-height:260px;overflow:auto}
+.hub-evidence{padding:12px 0;border-top:1px solid var(--line);font-size:.9rem}
+.hub footer{position:sticky;bottom:0;padding:10px;background:#fff}
+.hub-empty{text-align:center;color:var(--muted);padding:36px}
+#hub-edit:not(:empty){background:#f3f8fc;margin-top:14px;padding:12px}
+#hub-edit .actions{background:transparent;padding:8px;margin:0}
+.knowledge progress{width:100%;accent-color:#007bc0}
+@media(max-width:1120px){.mast nav>button,.mast .menu-host>button{padding-inline:7px}.tools{flex-wrap:wrap}.source .pane-top{flex-wrap:wrap}.modes button .icon{display:none}.tools button{padding-inline:4px}}
+@media(max-width:850px){.mast{height:auto;min-height:66px;flex-wrap:wrap}.mast nav{flex-wrap:wrap}.mast nav button .icon{display:none}.knowledge .tabs button{font-size:.85rem;padding:10px 7px}.hub-row{align-items:flex-start;flex-direction:column}.hub-row .hub-actions{max-width:100%}.results .pane-top{height:auto;flex-wrap:wrap}}
+.source .pane-top,.results .pane-top{flex-wrap:wrap;row-gap:2px;padding-block:5px}
+.knowledge .tabs{gap:2px}
+.hub a{color:var(--blue);text-underline-offset:.2em}
+.knowledge .tabs button[aria-pressed=true]{font-weight:600}
+@media (max-width:1240px){.source .pane-top .icon,.modes button .icon{display:none}.tools{flex-wrap:wrap}.source .pane-top{padding-inline:10px;column-gap:4px}.hub-access .link{padding-inline:3px}.tools button{padding-inline:5px}}
+@media (max-width:680px){.mast nav{gap:0}.mast nav>button,.mast .menu-host>button{padding-inline:4px}.mast nav [data-icon=down] .icon{display:block}.modes button{font-size:.85rem}}

@@ -1,0 +1,62 @@
+/* Independent native dialog. All selectors are scoped to the local corpus. */
+#sos-center {
+  width:min(1060px,calc(100vw - 32px));
+  max-width:none;
+  height:min(770px,calc(100dvh - 40px));
+  max-height:none;
+  padding:0;
+  color:#173652;
+  border:1px solid #d5e1ed;
+  border-radius:8px;
+  background:#fff;
+  box-shadow:0 24px 80px #16335040;
+  margin:auto;
+  font-size:14px;
+  overflow:hidden;
+}
+#sos-center[open] {display:flex;flex-direction:column}
+#sos-center::backdrop {background:rgb(13 35 56 / 42%)}
+#sos-center [hidden] {display:none!important}
+#sos-center :is(.sos-titlebar,.sos-tools,.sos-tabs,.sos-pages,.sos-bottom,.sos-progress) {
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+}
+#sos-center .sos-titlebar {justify-content:space-between;border-bottom:1px solid #dae4ee;padding:12px 20px}
+#sos-center h2 {display:flex;align-items:center;gap:9px;margin:0;font-size:18px;color:#15334f}
+#sos-center h2 svg {color:#0066a1;width:20px;height:20px}
+#sos-center .sos-body {padding:14px 20px;display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:auto;gap:12px}
+#sos-center .sos-muted {color:#536b82;font-size:13px;margin:0}
+#sos-center .sos-secondary {border-color:#cbd9e8;color:#005f9e}
+#sos-center .sos-help[open] {flex-basis:100%}
+#sos-center .sos-help {max-width:100%}
+#sos-center details summary {line-height:1.55;cursor:pointer;color:#0064a5}
+#sos-center details[open] {font-size:13px}
+#sos-center details[open] div {padding-top:6px;white-space:pre-line;color:#47617a}
+#sos-center pre {background:#f3f7fb;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+#sos-center .sos-progress progress {flex:1 1 140px;accent-color:#0072b5}
+#sos-center .sos-message {font-size:13px;background:#edf5fb;color:#214f72;padding:9px 12px;border-left:3px solid #007bc0;overflow-wrap:anywhere}
+#sos-center .sos-error {color:#942d21;background:#fff1ee;border-left-color:#bb3322}
+#sos-center .sos-tabs {border-bottom:1px solid #dae4ee;gap:2px}
+#sos-center .sos-tabs button {padding:8px 12px;color:#385877;border-radius:0;border-bottom:3px solid transparent}
+#sos-center .sos-tabs button[aria-pressed=true] {color:#0065a6;font-weight:600;border-bottom-color:#007bc0}
+#sos-center .sos-tabs input {max-width:230px;margin:0 0 5px auto;border:1px solid #b8cde1;padding:6px 10px;border-radius:4px;background:#fff;color:inherit;height:34px;font-size:13px}
+#sos-center .sos-list {min-height:145px;flex:1 1 0;overflow:auto;border:1px solid #dce6ef;border-radius:4px}
+#sos-center table {min-width:630px;width:100%;font-size:13px;border-spacing:0;border-collapse:separate;table-layout:auto;text-align:left}
+#sos-center :is(th,td) {text-align:left;border:0;border-bottom:1px solid #e3ebf2;padding:9px 12px;vertical-align:top;white-space:normal;overflow-wrap:anywhere;line-height:1.55;max-width:370px}
+#sos-center th {position:sticky;top:0;z-index:1;white-space:nowrap;background:#f0f5fa;color:#254868}
+#sos-center td:first-child {max-width:220px}
+#sos-center tr:hover td {background:#f7fbfe}
+#sos-center td input[type=checkbox] {width:16px;height:16px;accent-color:#0076bc}
+#sos-center .sos-doc {height:auto;min-height:0;justify-content:start;color:#005e9d;font-size:13px;line-height:1.55;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:0;display:inline}
+#sos-center .sos-doc:hover {text-decoration:underline}
+#sos-center .sos-empty {display:flex;align-items:center;justify-content:center;gap:10px;height:100%;color:#587087;padding:20px}
+#sos-center .sos-pages {justify-content:flex-end}
+#sos-center .sos-pages span {margin-right:auto}
+#sos-center .sos-bottom {justify-content:flex-end;padding:12px 20px;border-top:1px solid #d6e0ea}
+#sos-center .sos-delete {margin-right:auto;color:#a53728}
+@media(max-width:680px){
+  #sos-center {height:calc(100dvh - 14px);width:calc(100vw - 14px)}
+  #sos-center :is(.sos-body,.sos-titlebar,.sos-bottom) {padding:10px}
+  #sos-center .sos-tabs input {max-width:none;width:100%;margin-top:6px}
+  #sos-center .sos-bottom button {flex:1 1 45%;font-size:13px;padding-inline:3px}
+  #sos-center .sos-tabs button {font-size:13px;padding-inline:8px}
+}

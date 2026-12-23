@@ -1,0 +1,62 @@
+/* Keep the journal inside both the standalone center and the compact hub. */
+.correction-journal {
+  --cj-border:var(--line,#d3dfe8);
+  --cj-ink:var(--strong,#12334e);
+  --cj-dim:#4e6477;
+  --cj-accent:var(--blue,#006ba7);
+  color:var(--ink,#183950);
+  background:#fff;
+  border:1px solid var(--cj-border);
+  border-radius:7px;
+  padding:clamp(14px,2vw,24px);
+  line-height:1.55;
+  font-size:.92rem;
+  overflow-wrap:anywhere;
+}
+.correction-journal :is(header,footer,.cj-actions,.cj-caption,.cj-tools,.cj-item) {
+  display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap
+}
+.correction-journal :is(header,.cj-item) {justify-content:space-between}
+.correction-journal :is(h2,h3,strong) {color:var(--cj-ink);margin:0}
+.correction-journal h2 {font-size:1.22rem}
+.correction-journal h3 {font-size:1rem}
+.correction-journal :is(p,small,.cj-caption,footer) {color:var(--cj-dim);font-size:.85rem;margin:4px 0}
+.correction-journal .cj-actions {gap:6px}
+.correction-journal button {
+  display:inline-flex;align-items:center;gap:6px;color:var(--cj-accent);background:white;
+  border:1px solid var(--cj-border);padding:6px 12px;min-height:36px;font-size:.875rem
+}
+.correction-journal button:hover {background:#eff7fc;border-color:var(--cj-accent)}
+.correction-journal .cj-danger {color:#a22720}
+.correction-journal .cj-metrics {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 0;
+  background:#f1f7fb;border-inline-start:3px solid var(--cj-accent);
+  padding-block:14px;margin:16px 0 12px;color:var(--cj-dim);font-size:.85rem
+}
+.correction-journal .cj-metrics div {display:grid;gap:3px;padding-inline:clamp(10px,2vw,24px)}
+.correction-journal .cj-metrics div + div {border-left:1px solid #cbdce8}
+.correction-journal .cj-metrics b {color:var(--cj-ink);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.correction-journal .cj-counts {color:var(--cj-ink);font-variant-numeric:tabular-nums}
+.correction-journal [role=status]:not(:empty) {background:#f3f8fb;padding:8px 14px;margin-top:12px}
+.correction-journal .cj-tools {margin-top:22px;padding-bottom:12px;border-bottom:1px solid var(--cj-border)}
+.correction-journal .cj-tools :is(input,select) {min-width:0;width:auto;min-height:36px;max-width:100%;font-size:.875rem}
+.correction-journal .cj-tools input {flex:1 1 200px;max-width:380px;margin-left:auto}
+.correction-journal .cj-item {padding-block:14px;border-bottom:1px solid var(--cj-border)}
+.correction-journal .cj-main {min-width:0;flex:1 1 320px}
+.correction-journal .cj-caption {font-size:.81rem}
+.correction-journal .cj-caption b {color:var(--cj-accent)}
+.correction-journal .cj-active {color:#006b51}
+.correction-journal .cj-alert {color:#855600;background:#fff4d5;padding-inline:6px}
+.correction-journal summary {cursor:pointer;color:var(--cj-accent);font-size:.86rem;padding-block:5px}
+.correction-journal dl {display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 10px;font-size:.85rem}
+.correction-journal dt {color:var(--cj-dim)}
+.correction-journal dd {margin:0;white-space:pre-wrap}
+.correction-journal pre {white-space:pre-wrap;max-height:260px;overflow:auto;background:#f4f7fa;padding:10px}
+.correction-journal footer {margin-top:12px}
+.correction-journal footer span {margin-right:auto}
+.correction-journal .cj-empty {padding-block:26px;text-align:center;color:var(--cj-dim)}
+@media (max-width:600px) {
+  .correction-journal .cj-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .correction-journal .cj-metrics div:nth-child(3) {border:0}
+  .correction-journal .cj-tools input {flex-basis:100%;max-width:100%}
+}

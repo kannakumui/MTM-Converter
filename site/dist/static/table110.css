@@ -1,0 +1,153 @@
+/* The two descriptions share all space left by the compact editing columns. */
+#table-wrap {
+  --seq-width: 3.75rem;
+  scroll-padding: 2.75rem .375rem .5rem var(--seq-width);
+}
+#table-controls {min-inline-size:0; margin:0; padding:0; border:0}
+#table-wrap .grid {
+  width:100%; min-width:63rem; table-layout:fixed;
+  font-size:.875rem; line-height:1.5; font-variant-numeric:tabular-nums;
+  text-align:start; color:var(--ink); background:#fff;
+}
+#table-wrap .seq-col {width:var(--seq-width)}
+#table-wrap :is(.source-col,.phrase-col) {width:auto}
+#table-wrap .code-col {width:7.375rem}
+#table-wrap .number-col {width:4.5rem}
+#table-wrap .param-col {width:clamp(19rem,31%,31rem)}
+#table-wrap .state-col {width:8.125rem}
+
+#table-wrap th {
+  position:sticky; top:0; z-index:2; height:40px; padding:7px 10px;
+  color:#3c5268; background:#f2f6f9; border-bottom:1px solid var(--line);
+  font-size:.8125rem; font-weight:600; white-space:normal;
+}
+#table-wrap th:nth-child(3) {padding-inline-start:15px}
+#table-wrap :is(th,td):is(:first-child,:nth-child(4),:nth-child(5),:last-child) {
+  text-align:center; padding-inline:5px;
+}
+#table-wrap td {
+  height:44px; padding:6px 10px; border-bottom:1px solid var(--soft);
+  vertical-align:middle; overflow-wrap:anywhere; background:var(--row-surface,#fff);
+}
+#table-wrap td:nth-child(2) {white-space:pre-wrap; color:#41596e}
+
+/* Keep the row number and its link to the evidence visible on narrow screens. */
+#table-wrap tr > :first-child {
+  position:sticky; inset-inline-start:0; z-index:1; border-inline-end:1px solid var(--soft);
+}
+#table-wrap tr > th:first-child {z-index:3}
+#table-wrap tr[aria-selected=true] {--row-surface:var(--wash)}
+#table-wrap tr[aria-selected=true] td:first-child {box-shadow:inset 3px 0 var(--blue)}
+#table-wrap .grid :is(button,input,select,textarea) {
+  font:inherit; width:100%; min-height:30px; padding:3px 4px; border:1px solid transparent;
+  border-radius:4px; color:inherit; background:transparent; box-shadow:none;
+}
+#table-wrap .grid button {white-space:normal; overflow-wrap:anywhere}
+#table-wrap .grid .sequence {color:var(--muted); font-size:.8125rem}
+#table-wrap tr[aria-selected=true] .sequence {color:var(--strong); font-weight:600}
+#table-wrap .grid .code {
+  font:700 1rem/1.35 Consolas,"SFMono-Regular",monospace;
+  letter-spacing:.015em; text-wrap:balance; color:var(--blue);
+}
+#table-wrap .grid .official {color:#00674f}
+#table-wrap .grid [data-blocked=true] :is(.code,.issue) {color:#a9252e}
+#table-wrap .quantity {display:flex; align-items:center; gap:3px}
+#table-wrap .quantity input {text-align:center; appearance:textfield; border-color:var(--line)}
+#table-wrap input::-webkit-inner-spin-button,
+#table-wrap input::-webkit-outer-spin-button {-webkit-appearance:none; margin:0}
+#table-wrap input::placeholder {color:var(--muted); opacity:1}
+#table-wrap .grid textarea {resize:none; field-sizing:content; white-space:pre-wrap; overflow-wrap:anywhere}
+@supports not (field-sizing:content) {
+  #table-wrap .phrase-field {display:grid}
+  #table-wrap .phrase-field textarea,
+  #table-wrap .phrase-field::after {grid-area:1/1; min-inline-size:0}
+  #table-wrap .phrase-field::after {
+    content:attr(data-value) ' '; white-space:pre-wrap; overflow-wrap:anywhere;
+    visibility:hidden; padding:4px 5px;
+  }
+}
+
+/* Color identifies individual assumptions. The status remains a separate action. */
+#table-wrap .factors {display:flex; align-items:center; flex-wrap:wrap; gap:4px}
+#table-wrap .grid .factor {
+  display:inline-flex; position:relative; align-items:center; justify-content:center;
+  width:auto; max-width:100%; min-height:27px; gap:2px; padding:2px 5px;
+  border:1px solid #dce5ed; border-radius:4px; background:#f4f7fa;
+  color:#40586e; font-size:.8125rem; cursor:pointer;
+}
+#table-wrap .factor span {min-width:0; overflow-wrap:anywhere}
+#table-wrap .factor b {font-weight:600}
+#table-wrap .factor .icon {width:13px; height:13px}
+#table-wrap .factor select {
+  position:absolute; inset:0; margin:0; opacity:0; width:100%; height:100%; min-height:0;
+  color:var(--ink);
+}
+#table-wrap .grid .check-value,
+#table-wrap .legend {background:#fff6dc; border-color:#edd99f; color:#754800}
+#table-wrap .legend {
+  display:inline-block; margin-inline-start:5px; padding:1px 5px;
+  border-radius:3px; font-size:.75rem; font-weight:400;
+}
+#table-wrap .grid :is(.edit-more,.issue) {
+  width:auto; min-width:27px; min-height:27px; padding:2px;
+  color:var(--blue); font-size:.8125rem;
+}
+#table-wrap .grid .issue {color:#784600; text-decoration:underline; text-underline-offset:3px}
+#table-wrap .edit-more .icon {width:15px; height:15px}
+#table-wrap .grid .row-state {
+  display:inline-flex; width:auto; max-width:100%; gap:4px; padding:3px 6px;
+  font-size:.8125rem; font-weight:500; border-radius:5px;
+}
+#table-wrap .row-state .icon {width:14px; height:14px}
+#table-wrap .row-state[data-tone=review] {color:#805100; background:#fff6dc}
+#table-wrap .row-state[data-tone=blocked] {color:#a9252e; background:#fff0f0}
+#table-wrap .row-state[data-tone=approved] {color:#00674f; background:#eaf7f1}
+#table-wrap .row-state[data-tone=process] {color:var(--muted); background:#f2f5f8}
+#table-wrap .row-state[data-tone=pending] {color:var(--strong); background:#e7f3ff}
+
+#table-controls:disabled :is(.factor,button,input,select,textarea) {cursor:default; opacity:1}
+#table-controls:disabled .factor select {opacity:0}
+#table-controls:disabled :is(.factor,.row-state) .icon {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  #table-wrap .grid :is(button,input,textarea,.factor) {
+    transition:background-color 130ms ease, border-color 130ms ease;
+  }
+}
+@media (hover:hover) {
+  #table-wrap tr:not([aria-selected=true]):hover {--row-surface:#f7fafc}
+  #table-wrap .grid :is(.sequence,.code,.edit-more,.issue):enabled:hover {
+    background:#e2eef9; text-decoration:underline; text-underline-offset:3px;
+  }
+  #table-wrap .grid :is(input,textarea):enabled:hover:not(:focus) {border-color:#93b4ce}
+  #table-controls:enabled .factor:hover,
+  #table-wrap .row-state:enabled:hover {border-color:currentColor; outline:none}
+}
+#table-wrap .grid .row-state[aria-expanded=true] {border-color:currentColor}
+#table-wrap .grid :is(input,textarea):focus {
+  background:white; border-color:var(--blue); outline:1px solid var(--blue); outline-offset:0;
+}
+#table-wrap .grid button:focus-visible,
+#table-controls:enabled .factor:focus-within {outline:2px solid var(--blue); outline-offset:1px}
+@media (pointer:coarse) {
+  #table-wrap .grid .factors {gap:6px}
+  #table-wrap .grid :is(.factor,.row-state,.code,.edit-more,.issue,.sequence,input,textarea) {min-height:36px}
+  #table-wrap .grid .edit-more {min-width:36px}
+}
+@media (max-width:690px) {
+  #table-wrap .grid :is(.phrase-field,input,select) {font-size:1rem}
+}
+@media (forced-colors:active) {
+  #table-wrap .grid :is(.factor,.row-state,.legend) {border:1px solid ButtonText}
+  #table-wrap .grid .check-value {border-style:dashed}
+  #table-wrap tr[aria-selected=true] td {border-block-end-color:Highlight}
+  #table-wrap .grid :is(button,input,textarea):focus-visible,
+  #table-controls:enabled .factor:focus-within {outline-color:Highlight}
+}
+
+#empty {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  position:sticky; inset-inline-start:0; min-height:calc(100% - 2.625rem);
+  padding:24px var(--pad); text-align:center; gap:12px; color:var(--muted);
+}
+#empty .icon {color:#809aaf; opacity:1}
+#empty strong {font-size:.9375rem; font-weight:500; text-wrap:balance}

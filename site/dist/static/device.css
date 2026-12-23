@@ -1,0 +1,119 @@
+/* Keep the working table unchanged. The device chooser is the only primary
+   action group in the built-in AI tab. */
+#advanced .advanced-panel {gap:0;padding:10px 14px 14px}
+#advanced .quick-prefs {display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-block:4px 12px}
+#advanced .quick-prefs button {background:var(--wash);color:var(--strong);font-weight:600;justify-content:center;white-space:normal}
+.work-options {border-top:1px solid var(--soft)}
+.work-options>summary,.embedded-settings summary {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  cursor:pointer;min-height:44px;list-style:none;font-weight:550;color:var(--ink)
+}
+:is(.work-options,.embedded-settings details)>summary::-webkit-details-marker {display:none}
+.work-options>summary::after,.embedded-settings summary::after {
+  content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;
+  transform:rotate(45deg);margin:0 6px 4px 0;flex:none
+}
+.work-options[open]>summary::after,.embedded-settings details[open]>summary::after {transform:rotate(225deg);margin-block:4px 0}
+#advanced .work-options .mode-block {border:0;padding:0 0 16px}
+#advanced .work-options .source-line {display:flex;align-items:end;margin-block-end:10px}
+.work-options>.field {margin-block-end:15px}
+#advanced .advanced-actions {gap:4px;margin-bottom:8px}
+#advanced .advanced-actions button {min-height:38px}
+#advanced .advanced-actions button span {min-width:0;overflow-wrap:anywhere}
+#advanced #engine {font-size:.8125rem}
+
+.settings .tabs button,.settings .tabs .download {font-size:.875rem}
+.settings .tabs button {padding-inline:14px}
+.settings .embedded-settings {display:block;line-height:1.55;font-size:.9375rem;padding:2px 0 10px;min-width:0}
+.device-setup {padding-block-end:18px}
+.device-line,.device-maintenance,.manual-buttons,.tune-line {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.device-line {justify-content:space-between}
+.device-line h3 {font-size:1rem}
+.embedded-settings button {font-size:.875rem;min-height:36px;white-space:normal}
+.embedded-settings :is(p,span,summary,dd) {overflow-wrap:anywhere}
+.embedded-settings .link {padding:6px 4px}
+.device-pick {margin-block:12px}
+.mode-switch {display:flex;gap:3px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:7px;max-width:100%}
+.mode-switch button {flex:1 0 auto;padding-inline:18px}
+.mode-switch button[aria-pressed=true] {
+  background:white;color:var(--strong);border-color:var(--blue);font-weight:650
+}
+.thread-setting {color:var(--muted);font-size:.875rem;gap:5px 12px}
+#manual-device {
+  display:flex;align-items:end;flex-wrap:wrap;gap:12px;
+  padding-block:8px 18px
+}
+#manual-device .field {flex:1 1 9.25rem;font-size:.875rem}
+#manual-device select {
+  padding-inline:10px 30px;appearance:none;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23314a61' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 10px center
+}
+.manual-buttons {margin-inline-start:auto;gap:6px;justify-content:end}
+.manual-buttons button {min-height:40px}
+.device-apply,#stop-test {border-color:var(--blue);color:var(--strong);background:#fff;padding-inline:14px}
+#device-warning,#open-direct {font-size:.875rem;margin-bottom:8px;color:#744400}
+#open-direct a,#cpu-option a {color:var(--strong);margin-inline-start:4px}
+.tune-line {border-top:1px solid var(--soft);padding-block-start:21px;margin-top:20px;gap:12px 16px}
+#tune-device {min-height:44px;border-radius:5px;font-size:.9375rem}
+#tune-device:disabled {background:var(--bg);color:#516479;border-color:var(--line)}
+#test-scope {flex:1 1 13rem;color:var(--muted);font-size:.875rem;text-wrap:pretty}
+#test-state:not(:empty) {margin-block-start:12px;color:var(--strong);font-size:.9375rem}
+#test-history {margin-block-start:8px}
+#test-history summary {color:var(--strong);font-size:.875rem}
+#test-results>p,.device-more p {color:var(--muted);font-size:.875rem;margin-block:8px}
+#test-results strong {color:var(--strong);font-size:.8125rem;margin-inline-start:6px}
+.tune-data {overflow:auto;overscroll-behavior:contain}
+.tune-data table {font-size:.875rem;text-align:end;min-width:36rem}
+.tune-data th,.tune-data td {padding:8px 6px;border-block-end:1px solid var(--soft);font-weight:400;white-space:nowrap}
+.tune-data tbody th,.tune-data td[colspan] {text-align:start;position:static;background:#fff;white-space:normal;overflow-wrap:anywhere}
+.tune-data thead th {background:var(--bg);font-weight:600;text-align:end;position:static}
+.tune-data thead th:first-child {text-align:start}
+#device-advanced {border-top:1px solid var(--line);font-size:.875rem}
+#device-advanced>summary {min-height:52px}
+.device-more {padding-block:5px 15px;min-width:0}
+.device-more details {border-top:1px solid var(--line)}
+.device-more .device-line {margin-block-end:8px}
+.device-more dd,.device-more dt {min-width:0}
+.device-more :is(#model-inspect,#cpu-option) {color:var(--muted)}
+.device-more h3 {overflow-wrap:anywhere}
+.device-maintenance {margin-block:12px 18px}
+.device-maintenance button {border-color:var(--line)}
+#model-delete:not(:disabled) {color:#982719}
+.embedded-settings :is(button,summary,select,.tune-data):focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+@media (hover:hover) {
+  #advanced .quick-prefs button:hover,.mode-switch button:hover,.device-apply:hover {background:#dfedf9}
+  .work-options>summary:hover,.embedded-settings summary:hover {color:var(--blue)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .embedded-settings button,.work-options>summary {transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+}
+@media(max-width:690px){
+  .settings .tabs {position:static;padding-inline:12px}
+  .settings .tabs button {padding:10px 7px}
+  .settings .tabs .download {padding-inline:6px}
+  #manual-device select {font-size:1rem}
+  .device-pick {gap:8px;align-items:stretch;flex-direction:column}
+  .thread-setting {width:100%}
+  .mode-switch button {padding-inline:7px;min-width:0;flex:1 1 0}
+  .tune-line {margin-block-start:10px;padding-block-start:15px}
+  #tune-device {width:100%}
+  #test-scope {flex-basis:11rem}
+  #advanced .work-options .source-line {flex-wrap:wrap}
+  #advanced .work-options .source-line .field {flex:1 1 8rem}
+}
+@media(max-width:380px){
+  .mast nav>button {padding-inline:3px;font-size:.8125rem}
+  .brand img {width:24px;height:24px}
+  .brand .version {padding-inline:2px}
+  .brand h1 {font-size:1rem}
+  .bosch img {width:20px}
+  .bosch img+img {width:54px}
+  .embedded-settings dl {grid-template-columns:1fr}
+  .embedded-settings dd {border:none;padding-top:0}
+  .settings .tabs .download {margin-inline-start:0}
+  #advanced .quick-prefs {grid-template-columns:1fr}
+}
+@media (forced-colors:active) {
+  #manual-device select {appearance:auto}
+  .mode-switch button[aria-pressed=true] {outline:2px solid Highlight}
+}

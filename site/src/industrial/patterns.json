@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "documents": 39,
+  "rows": 615,
+  "distinct": 529,
+  "kinds": {
+    "句型": 50,
+    "工业名词": 57,
+    "工业动词": 135,
+    "设备": 15,
+    "条件分支": 21,
+    "工位与目标": 61,
+    "来源": 12,
+    "复合顺序": 141,
+    "周期工作": 19,
+    "动宾搭配": 639,
+    "未解析片段": 196,
+    "重复执行": 13,
+    "手别交接": 1,
+    "来源与目标": 271,
+    "工具工装": 8,
+    "双手关系": 2
+  },
+  "patterns": [
+    {
+      "concept": "place",
+      "pattern": "放置或定位 + 对象 + 目标",
+      "frequency": 201,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "inspect",
+      "pattern": "检查与测量 + 对象",
+      "frequency": 157,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "acquire",
+      "pattern": "取得控制 + 对象",
+      "frequency": 141,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "process",
+      "pattern": "等待或自动过程",
+      "frequency": 84,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "acquire",
+      "pattern": "来源 + 取得控制 + 对象",
+      "frequency": 81,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "orient",
+      "pattern": "调整方向或位置 + 对象",
+      "frequency": 62,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "tool",
+      "pattern": "使用辅助工具 + 对象",
+      "frequency": 51,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "move",
+      "pattern": "移动物体 + 对象 + 目标",
+      "frequency": 49,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "control",
+      "pattern": "操作控制件 + 对象",
+      "frequency": 38,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "move",
+      "pattern": "移动物体 + 对象",
+      "frequency": 26,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "force",
+      "pattern": "施加力或独立执行 + 对象",
+      "frequency": 24,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "place",
+      "pattern": "放置或定位 + 目标",
+      "frequency": 21,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "inspect",
+      "pattern": "检查与测量",
+      "frequency": 19,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "place",
+      "pattern": "放置或定位 + 对象",
+      "frequency": 19,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "tool",
+      "pattern": "使用辅助工具",
+      "frequency": 19,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "deform",
+      "pattern": "改变物体形态 + 对象",
+      "frequency": 15,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "acquire",
+      "pattern": "取得控制",
+      "frequency": 11,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "inspect",
+      "pattern": "工具 + 检查与测量 + 对象",
+      "frequency": 10,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "place",
+      "pattern": "放置或定位",
+      "frequency": 8,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "process",
+      "pattern": "等待或自动过程 + 对象",
+      "frequency": 8,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "transfer",
+      "pattern": "手间交接 + 对象 + 目标",
+      "frequency": 7,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "place",
+      "pattern": "来源 + 放置或定位 + 目标",
+      "frequency": 6,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "place",
+      "pattern": "来源 + 放置或定位 + 对象 + 目标",
+      "frequency": 6,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "inspect",
+      "pattern": "工具 + 检查与测量",
+      "frequency": 6,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "move",
+      "pattern": "移动物体",
+      "frequency": 6,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "force",
+      "pattern": "施加力或独立执行",
+      "frequency": 6,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "release",
+      "pattern": "松手或解除固定",
+      "frequency": 6,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "body",
+      "pattern": "身体动作",
+      "frequency": 5,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "body",
+      "pattern": "身体动作 + 目标",
+      "frequency": 5,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "place",
+      "pattern": "工具 + 放置或定位 + 对象 + 目标",
+      "frequency": 5,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "move",
+      "pattern": "移动物体 + 目标",
+      "frequency": 5,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "release",
+      "pattern": "松手或解除固定 + 对象",
+      "frequency": 4,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "acquire",
+      "pattern": "来源 + 取得控制",
+      "frequency": 4,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "deform",
+      "pattern": "工具 + 改变物体形态 + 对象",
+      "frequency": 3,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "acquire",
+      "pattern": "工具 + 取得控制 + 对象",
+      "frequency": 3,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "assemble",
+      "pattern": "安装与装配 + 对象",
+      "frequency": 3,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "place",
+      "pattern": "来源 + 放置或定位 + 对象",
+      "frequency": 3,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "assemble",
+      "pattern": "安装与装配 + 对象 + 目标",
+      "frequency": 3,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "hold",
+      "pattern": "保持控制 + 对象",
+      "frequency": 2,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "tool",
+      "pattern": "工具 + 使用辅助工具 + 对象",
+      "frequency": 2,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "orient",
+      "pattern": "工具 + 调整方向或位置 + 对象",
+      "frequency": 2,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    },
+    {
+      "concept": "assemble",
+      "pattern": "安装与装配 + 目标",
+      "frequency": 2,
+      "status": "待确认",
+      "source": "MOE1 · 文本结构统计"
+    }
+  ]
+}

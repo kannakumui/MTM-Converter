@@ -1,0 +1,157 @@
+/* Keep the tools in view while the table scrolls on either axis. */
+#results-page {
+  display:flex; flex:1 1 0; flex-direction:column; min-width:0; min-height:0;
+  background:#fff; overflow:auto;
+}
+#results-page #outdated {flex:none}
+#table-wrap {
+  position:relative; flex:1 1 0; min-height:9rem; min-width:0; overflow:auto;
+  scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:#a9bac9 transparent;
+}
+#table-wrap:focus-visible {outline-offset:-2px}
+#workspace[data-running=true] #go-input,
+#empty:has(#empty-reset:not([hidden])) #go-input {display:none}
+#empty :is(#go-input,#empty-reset) {
+  min-height:36px; padding-inline:14px; border:1px solid #b2c9dc; border-radius:6px;
+}
+
+.workbar,.work-actions,#filters,#model-help {display:flex; align-items:center}
+.workbar {
+  flex:none; position:relative; flex-wrap:wrap; min-height:56px;
+  padding:10px var(--pad); gap:7px 14px; border-bottom:1px solid var(--line);
+}
+.workbar h2 {font-size:1rem; gap:8px; letter-spacing:0}
+.workbar .icon {width:16px; height:16px}
+.workbar [data-icon=down] {display:inline-flex}
+.workbar [data-icon=down] .icon {width:14px; height:14px}
+#row-count,#elapsed-time,#unfinished {font-size:.8125rem; white-space:nowrap; font-variant-numeric:tabular-nums}
+#filters {
+  flex-wrap:wrap; max-width:100%; background:#f1f5f8; gap:2px;
+  padding:2px; border:1px solid #e6ecf2; border-radius:6px;
+}
+#filters button {min-height:28px; gap:5px; padding:3px 10px; font-size:.8125rem; color:#41586e}
+#filters button[aria-pressed=true] {
+  background:#fff; color:var(--strong); font-weight:600;
+  border-color:#d6e2ec; box-shadow:0 1px 2px #17374f0f;
+}
+#filters span:empty,#work-status:empty,#elapsed-time:empty {display:none}
+#filters span {font-size:.75rem; font-variant-numeric:tabular-nums}
+#review-total,#unfinished {color:#805100}
+#blocked-total {color:#a9252e}
+
+.work-actions {flex-wrap:wrap; margin-inline-start:auto; gap:6px; justify-content:flex-end}
+.work-actions>button,.work-actions .menu-host>button,.tools>summary,.workbar>.link,#model-help button {
+  min-height:34px; padding:5px 9px; gap:5px; border-radius:6px; line-height:1.4;
+}
+.work-actions .tools>summary {border:1px solid transparent; white-space:nowrap}
+#edit-source-toggle,#repeat {color:var(--strong)}
+#edit-source-toggle:disabled,#repeat:disabled {color:#8495a5}
+#repeat {border-color:var(--line)}
+#model-help {gap:4px; flex-wrap:wrap}
+#retry {color:var(--blue); border-color:var(--line)}
+#export {padding-inline:12px; font-weight:600}
+#export:enabled {background:var(--blue); color:white; border-color:var(--blue)}
+#export:disabled {background:#f4f6f8; color:#6c8193}
+#export:enabled[aria-expanded=true] {background:var(--strong)}
+.workbar .dropdown[open]>summary [data-icon=down],
+#export[aria-expanded=true] [data-icon=down] {transform:rotate(180deg)}
+
+/* The status button in each row and the toolbar share the same menu. */
+.workbar .popover {
+  overflow:auto; overscroll-behavior:contain; max-height:calc(100dvh - 168px);
+  border-radius:6px; box-shadow:0 5px 18px #172d441a;
+}
+#row-menu {width:min(13rem,calc(100vw - 24px))}
+#row-menu[data-anchored] {position:fixed; max-height:calc(100dvh - 16px)}
+#row-menu button,#export-list button {padding:8px 10px; font-size:.875rem; text-align:start; white-space:normal}
+#detail {padding-block-end:4px; margin-block-end:4px; border-block-end:1px solid var(--soft)}
+#detail .step {
+  display:block; padding:6px 10px;
+  font-size:.8125rem; font-weight:600; color:var(--muted); overflow-wrap:anywhere;
+}
+#delete:enabled {color:#a9252e}
+#approve {color:#00674f}
+
+#report {max-width:100%; font-size:.8125rem}
+#report>summary {
+  min-height:34px; flex-wrap:wrap; gap:3px 6px; padding:5px 7px;
+  color:var(--muted); border-radius:6px;
+}
+#report .report-name {color:var(--strong); font-weight:500}
+#work-status {padding-inline-start:7px; border-inline-start:1px solid var(--line); color:var(--ink)}
+#report .report-panel {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
+  width:min(21rem,calc(100vw - 24px)); padding:14px 16px;
+  line-height:1.65; color:var(--muted); overflow-wrap:anywhere;
+}
+#run-method {font-size:.875rem; color:var(--ink); font-weight:600}
+#report :is(#run-method,#review-count,#analysis-status):empty,
+#report .progress-info:has(#progress-log[hidden]),
+#workspace[data-running=true] #review-bar {display:none}
+#progress-log>span {display:block; white-space:pre-wrap}
+#review-bar {display:grid; gap:6px; padding-block-start:9px; border-top:1px solid var(--soft)}
+#report .report-panel button {
+  width:fit-content; max-width:100%; min-height:30px; padding:4px 6px;
+  margin-inline-start:-6px; text-align:start; white-space:normal;
+}
+#report #fallback {margin-inline-start:0}
+
+@media (hover:hover) {
+  #export:enabled:hover {background:var(--strong); border-color:var(--strong)}
+  #repeat:enabled:hover,#empty :is(#go-input,#empty-reset):hover {border-color:var(--blue); background:var(--wash)}
+  #filters button[aria-pressed=false]:hover {background:#e0ebf4; color:var(--strong)}
+  #report>summary:hover {background:var(--wash)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .workbar :is(button,summary) {transition:background-color 130ms ease,border-color 130ms ease}
+  .workbar [data-icon=down] {transition:transform 140ms ease}
+}
+@media (forced-colors:active) {
+  #filters button[aria-pressed=true] {border:2px solid Highlight}
+}
+
+/* Allow the actions to wrap as a group when the sidebar leaves less space. */
+@media (max-width:1260px) {
+  .workbar {column-gap:9px}
+  .work-actions {gap:3px}
+  .work-actions>button,.work-actions .tools>summary,#filters button {padding-inline:6px}
+}
+@media (max-width:980px) {
+  .workbar {padding-block:7px; gap:5px 8px}
+  .workbar h2 {font-size:.9375rem}
+  .workbar .popover {max-height:calc(100dvh - 215px)}
+  #report {position:static}
+  #report .report-panel {inset-inline:var(--pad) auto; width:min(21rem,calc(100% - 2 * var(--pad)))}
+}
+@media (max-width:750px) {
+  .workbar {padding-inline:12px}
+  .work-actions {flex-basis:100%; justify-content:space-between}
+  #filters {margin-inline-start:auto}
+  #report>summary {padding-inline:2px}
+  .workbar .popover {max-height:calc(100dvh - 270px)}
+}
+@media (max-width:540px) {
+  .workbar {font-size:.8125rem; padding-inline:10px; gap:4px}
+  .workbar h2 {font-size:.875rem; gap:5px}
+  .work-actions>button,.work-actions .tools>summary,.work-actions #export {padding-inline:5px; gap:3px}
+  .work-actions>button>.icon,#export>.icon {display:none}
+  .work-actions :is(#row-actions,.menu-host) {position:static}
+  .work-actions .popover:not([data-anchored]) {inset-inline-end:10px}
+  #filters button {padding-inline:5px; gap:3px}
+}
+@media (max-width:380px) {
+  #filters button,#row-count {font-size:.75rem}
+  #filters button {padding-inline:3px}
+  .work-actions>button,.work-actions .tools>summary,.work-actions #export {padding-inline:3px}
+}
+@media (pointer:coarse) {
+  .workbar :is(button,.dropdown>summary),#filters button {min-height:36px}
+}
+@media (max-height:550px) {
+  .workbar {padding-block:5px; min-height:44px}
+  .workbar .popover:not([data-anchored]) {
+    position:fixed; inset:auto 10px 8px auto;
+    max-height:calc(100dvh - 76px);
+  }
+  #report .report-panel {inset: auto 10px 8px auto; width:min(21rem,calc(100vw - 20px))}
+}

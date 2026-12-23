@@ -1,0 +1,28 @@
+@import "./source-view.css";
+@import "./workspace.css";
+@import "./panels.css";
+@import "./corpus.css";
+@import "./hub.css";
+@import "./learning/center.css";
+@import "./workbench.css";
+@import "./device.css";
+@import "./frame110.css";
+@import "./secondary110.css";
+@import "./table110.css";
+@import "./progress110.css";
+@import "./corrections.css";
+@import "./grid20.css";
+#source-editor .input-layout {display:flex;flex-direction:column;gap:14px}
+#source-editor .editor-box {flex:1 1 auto}
+#source-editor .selector {display:block;padding:0;background:none;border:0;box-shadow:none}
+#source-editor .launch-area {margin:0;border:0;padding:0;display:flex;align-items:center;justify-content:flex-end;gap:20px}
+#source-editor .launch-area #run {width:clamp(160px,21vw,240px)}
+#source-editor .mode-note {color:#486078;font-size:.875rem}
+#source-editor [hidden], #force-ai, #settings-center [hidden] {display:none!important}
+#approved-total {color:#157053}
+#retry-save {color:#b02c20}
+.journal-tabs {display:flex;gap:16px;max-width:1040px;margin:12px auto 0;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+.journal-tabs button {border-bottom:3px solid transparent;color:#485f75;padding:10px 4px}
+.journal-tabs button[aria-pressed=true] {color:var(--blue);border-color:var(--blue);font-weight:600}
+@media(max-width:640px){#source-editor .launch-area {flex-wrap:wrap;gap:8px}#source-editor .launch-area #run {width:100%}}
+#daily-time {padding:8px var(--pad);color:#32536c;font-size:.83rem;font-variant-numeric:tabular-nums;background:#f7fafc;border-bottom:1px solid var(--line);flex:none}

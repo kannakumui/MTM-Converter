@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="在浏览器内把中文操作描述转换成 MTM-UAS 动作表，复核规则和参数，导出 Excel、CSV 或 JSON。">
+  <title>MTM Converter V2.3 · MTM-UAS 工序转换与学习中心</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/interface110.css?v=230">
+  <script type="module" src="/static/app.js?v=230"></script>
+</head>
+<body>
+  <div class="spectrum" aria-hidden="true"></div>
+  <a class="skip-work" href="#source">跳到工作区</a>
+  <header class="mast">
+    <div class="brand">
+      <img src="/static/mark.svg" width="32" height="32" alt="">
+      <h1>MTM Converter</h1><span class="version">V2.3</span>
+    </div>
+      <div class="bosch">
+        <img src="/static/bosch-mark.png" width="229" height="229" alt="">
+        <img src="/static/bosch.png" width="654" height="272" alt="Bosch">
+      </div>
+  </header>
+  <div class="shell" id="shell">
+    <nav class="rail" id="rail" aria-label="主导航">
+      <div class="rail-links" id="rail-links">
+        <button id="nav-convert" data-icon="document" aria-label="原文导入" aria-current="page" aria-controls="source-editor"><span>原文导入</span></button>
+        <button id="nav-results" data-icon="table" aria-label="转换结果" aria-controls="results-page"><span>转换结果</span></button>
+        <button id="history" data-icon="history" aria-label="历史记录" aria-haspopup="dialog"><span>历史记录</span></button>
+        <button id="nav-learning" data-icon="academy" aria-label="学习中心" aria-controls="learning-center"><span>学习中心</span></button>
+        <button id="nav-settings" data-icon="settings" aria-label="设置" aria-controls="settings-center"><span>设置</span></button>
+      </div>
+      <button id="fold" aria-controls="rail-links" aria-expanded="true" data-icon="fold" aria-label="收起导航"><span>收起导航</span></button>
+    </nav>
+    <div class="stage">
+  <div id="notice" role="alert" hidden>
+    <span id="notice-content"></span><button type="button" id="to-learning" class="link" hidden>打开学习中心</button><button id="notice-close" aria-label="关闭提示" data-icon="close"></button>
+  </div>
+      <main id="workspace" aria-busy="true">
+        <section class="source" id="source-editor" aria-labelledby="input-heading">
+          <div class="page-title">
+            <h2 id="input-heading" tabindex="-1">原文导入</h2>
+            <div id="input-meta" class="source-options">
+              <label>工站<input id="station" maxlength="128" placeholder="工站名称（选填）" autocomplete="off"></label>
+              <label>格式<select id="format"><option value="text">自然语言</option><option value="json">JSON</option><option value="table">普通表格</option><option value="bank">题目表</option></select></label>
+              <label>描述类型<select id="input-mode"><option>工序动作描述</option><option>视频观察记录</option></select></label>
+            </div>
+          </div>
+          <div class="input-layout">
+            <div class="editor-box">
+              <div class="editor-head">
+                <h3><label for="source">动作描述</label></h3>
+                <div class="source-actions" role="group" aria-label="原文操作">
+                  <button id="paste" data-icon="paste">粘贴</button>
+                  <button id="copy-source" data-icon="copy">复制</button>
+                  <button data-action="import" data-icon="upload">导入文件</button>
+                  <button id="clear" data-icon="clear">清空</button>
+                </div>
+              </div>
+              <div class="input-block text-wrap">
+                <textarea id="source" aria-label="原始动作描述" aria-describedby="source-count mode-note" placeholder="直接粘贴动作描述，无需断句。也可拖入 Excel、CSV、TXT 或 JSON。" spellcheck="false"></textarea>
+                <div class="text-foot">
+                  <button id="example" class="link" data-icon="example" title="载入示例并转换">载入示例</button>
+                  <span id="demo-label" hidden>示例</span><span id="source-count">0 字符</span>
+                </div>
+              </div>
+            </div>
+            <aside class="selector" aria-labelledby="method-heading">
+              <h3 id="method-heading" hidden>转换</h3>
+              <div class="source-options" id="choose-mode" hidden>
+                <div class="methods" role="group" aria-label="转换方式">
+                  <button class="method" id="local" data-icon="bolt" aria-pressed="true">
+                    <span><b>快速转换</b><small>本机规则，适合常规动作</small></span></button>
+                  <button class="method" id="embedded" data-icon="chip" aria-pressed="false">
+                    <span><b>本地 AI</b><small>按需调用本机 Qwen 4B</small></span></button>
+                  <button class="method" id="external" data-icon="cloud" aria-pressed="false">
+                    <span><b>外部 AI</b><small id="external-summary">使用外部模型服务</small></span></button>
+                </div>
+                <div id="device-options" hidden>
+                  <span id="model-status" role="status"></span>
+                  <button id="device-config" class="link" aria-haspopup="dialog">设备设置</button>
+                </div>
+                <div id="external-options" hidden>
+                  <div id="endpoint-line"><span id="external-status"></span><button class="link" id="endpoint" aria-haspopup="dialog">配置接口</button></div>
+                  <div class="modes" role="group" aria-label="外部 AI 分析范围">
+                    <button id="hybrid" aria-pressed="false">按需分析</button><button id="ai" aria-pressed="false">全量分析</button>
+                  </div>
+                  <p id="ai-disclosure"></p>
+                </div>
+                <div id="case-option" hidden>
+                  <label class="check"><input type="checkbox" id="use-examples" aria-describedby="examples-note">参考本机已审核案例</label>
+                  <p id="examples-note" class="hint"></p>
+                </div>
+              </div>
+              <div class="launch-area">
+                <span id="mode-note" class="mode-note" aria-live="polite">正在准备工作区…</span>
+                <button class="primary" id="run" data-action="convert" disabled>开始转换</button>
+                <button id="view-active" class="link" hidden>查看进行中的转换</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+    <section class="results" id="results-page" hidden aria-labelledby="result-heading">
+      <header class="workbar">
+        <h2 id="result-heading" tabindex="-1">转换结果<span id="row-count" role="status">0 条</span></h2>
+        <div id="filters" role="group" aria-label="按状态筛选">
+          <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="review" aria-pressed="false">待核对<span id="review-total"></span></button>
+          <button data-filter="approved" aria-pressed="false">已确认<span id="approved-total"></span></button>
+        </div>
+        <details class="dropdown" id="report">
+          <summary title="查看转换详情" aria-label="转换详情">
+            <span class="report-name">转换详情</span>
+            <span id="work-status"></span>
+            <time id="elapsed-time" hidden></time>
+            <span data-icon="down"></span>
+          </summary>
+          <div class="popover report-panel">
+            <div id="run-method"></div>
+            <div id="work-note" hidden></div>
+            <div class="progress-info">
+              <details id="progress-log" hidden><summary>处理记录</summary><span></span></details>
+            </div>
+            <button type="button" class="link" id="source-detail" hidden>断句与原文定位</button>
+            <button type="button" class="link" id="analysis-details" aria-haspopup="dialog" hidden>分析详情</button>
+            <div id="review-bar" hidden>
+              <span id="analysis-status" role="status" hidden></span>
+              <span id="review-count"></span>
+              <button type="button" class="link" id="show-excluded" hidden></button>
+              <button type="button" class="link" id="fallback" hidden>回退至快速转换</button>
+            </div>
+          </div>
+        </details>
+        <span id="unfinished" role="status" hidden></span>
+        <button id="retry" class="link" hidden>仅重试失败片段</button>
+        <div id="model-help" hidden>
+          <button id="try-local" class="link">本次用快速转换</button>
+          <button id="fix-model" class="link">模型设置</button>
+        </div>
+        <div class="work-actions">
+          <button id="retry-save" class="link" hidden>重试保存</button>
+          <button id="undo-edit" title="撤销修改及其知识记录" hidden>撤销修改</button>
+          <button id="edit-source-toggle" aria-controls="source-editor" data-icon="document">返回原文</button>
+          <button id="repeat" data-icon="refresh">重新转换</button>
+          <details class="dropdown tools" id="row-actions">
+            <summary>行操作<span data-icon="down"></span></summary>
+            <div class="popover" id="row-menu">
+              <section id="detail" aria-label="所选动作" hidden></section>
+              <button id="insert" data-icon="plus">插入</button>
+              <button id="split" data-icon="split">拆分</button>
+              <button id="merge" data-icon="merge">合并</button>
+              <button id="rerun" title="使用词库和工序规则重新分析关联片段" data-icon="ai">重析本行</button>
+              <button id="recode" data-icon="refresh">重新编码</button>
+              <button id="force-ai" hidden disabled data-icon="chip">本地 AI 全文重析</button>
+              <button id="delete" data-icon="delete">删除</button>
+            </div>
+          </details>
+          <div class="menu-host">
+            <button id="export" data-icon="export" aria-controls="export-list" aria-expanded="false">导出<span data-icon="down"></span></button>
+            <div class="popover" id="export-list" hidden>
+              <button data-export="xlsx" data-icon="table">动作明细 Excel</button>
+              <button data-export="json" data-icon="json">完整诊断 JSON</button>
+              <button data-export="csv" data-icon="table">动作明细 CSV</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div id="daily-time" hidden></div>
+      <div id="conversion-progress" hidden>
+        <strong id="progress-stage" role="status"></strong>
+        <span id="progress-detail"></span>
+        <span id="progress-meta"></span>
+        <time id="progress-clock"></time>
+        <button id="progress-cancel" type="button" hidden>取消转换</button>
+        <progress id="progress-track" aria-labelledby="progress-stage" aria-describedby="progress-meta" hidden></progress>
+      </div>
+      <div id="progress-error" role="alert" hidden></div>
+      <div id="outdated" class="alert-line" hidden></div>
+      <div id="table-wrap" tabindex="0" role="region" aria-label="可编辑动作明细">
+        <fieldset id="table-controls" aria-labelledby="result-heading">
+          <table class="grid" aria-labelledby="result-heading">
+            <colgroup>
+              <col class="seq-col"><col class="source-col"><col class="phrase-col">
+              <col class="code-col"><col class="number-col"><col class="param-col"><col class="state-col">
+            </colgroup>
+            <thead><tr>
+              <th scope="col">序号</th><th scope="col">原始动作</th><th scope="col">标准动作描述</th>
+              <th scope="col">MTM-UAS 代码</th><th scope="col">次数 / 频率</th>
+              <th scope="col">影响因素 <span class="legend">默认或推测</span></th>
+              <th scope="col">状态</th>
+            </tr></thead>
+            <tbody id="live-rows" hidden></tbody>
+            <tbody id="result-rows"></tbody>
+          </table>
+        </fieldset>
+        <div class="empty" id="empty" role="status">
+          <span data-icon="table"></span><strong>正在载入规则库…</strong>
+          <button id="go-input" class="link">前往原文导入</button>
+          <button id="empty-source" class="link" hidden>核对原文范围</button>
+          <button id="empty-reset" class="link" hidden>显示全部</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <main id="learning-center" tabindex="-1" aria-label="学习中心" hidden>
+    <nav class="journal-tabs"><button id="journal-tab" aria-pressed="true">纠错知识</button><button id="archive-tab" aria-pressed="false">旧版批次与备份</button></nav>
+    <div id="correction-home"></div><div id="legacy-center" hidden></div>
+  </main>
+      <main id="settings-center" aria-labelledby="settings-heading" hidden>
+        <div class="setting-wrap">
+          <div class="page-title"><h2 id="settings-heading" tabindex="-1">设置</h2></div>
+          <div class="pref-groups">
+            <section>
+              <h3>转换</h3>
+              <button id="quick-defaults" data-icon="sliders">默认参数</button>
+              <button id="rules-status">规则库</button>
+              <label class="check" hidden><input type="checkbox" id="learning-enabled">旧版批次增强</label>
+            </section>
+            <section>
+              <h3>模型服务</h3>
+              <button data-action="settings" data-icon="chip">本地 AI <small>已冻结</small></button>
+              <button id="external-config" data-icon="cloud">外部接口 <small id="settings-external"></small></button>
+            </section>
+            <section>
+              <h3>知识与案例</h3>
+              <button id="correction-link" data-icon="academy">纠错记录与迁移</button>
+              <button id="hub" data-icon="book">工业词库与版本管理</button>
+              <button id="examples-config" data-icon="example">审核案例</button>
+              <button id="sos" data-icon="upload">导入 SOS</button>
+            </section>
+            <section>
+              <h3>数据与软件</h3>
+              <button id="backup-link" data-icon="backup">旧版备份与个人同步</button>
+              <a class="link" id="package" data-icon="import" href="/MTM-Converter-2.3.zip" download>下载源码</a>
+              <span id="engine"></span>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <input hidden type="file" id="file" accept=".xlsx,.csv,.txt,.json,text/plain,application/json,text/csv">
+  <input hidden type="file" id="rules-file" accept=".json,application/json">
+  <dialog id="panel" aria-labelledby="dialog-title">
+    <header><h2 id="dialog-title"></h2><button id="close-dialog" data-icon="close" aria-label="关闭"></button></header>
+    <div id="dialog-error" role="alert" hidden></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请启用浏览器 JavaScript 以打开工作区。</noscript>
+</body>
+</html>
